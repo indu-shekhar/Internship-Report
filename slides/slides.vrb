@@ -1,0 +1,46 @@
+\frametitle{ClickHouse Schema \& Materialised View Optimisation}
+\begin{columns}[T]
+    \column{0.50\textwidth}
+      \begin{block}{Traffic Analytics Table}
+        \begin{lstlisting}[language=SQL]
+CREATE TABLE traffic_analytics (
+  date         Date,
+  domain       String,
+  source       Enum8(
+    'organic'=1,'referral'=2,
+    'direct'=3, 'social'=4),
+  sessions     UInt32,
+  pageviews    UInt32,
+  bounce_rate  Float32,
+  avg_duration Float32
+) ENGINE = MergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, date, source);
+        \end{lstlisting}
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{block}{Daily KPI Materialised View}
+        \begin{lstlisting}[language=SQL]
+CREATE MATERIALIZED VIEW
+  daily_kpi_mv
+ENGINE = SummingMergeTree()
+ORDER BY (domain, date) AS
+SELECT
+  date, domain,
+  sum(sessions)    AS total_ses,
+  sum(pageviews)   AS total_pv,
+  avg(bounce_rate) AS avg_bounce
+FROM traffic_analytics
+GROUP BY date, domain;
+        \end{lstlisting}
+      \end{block}
+      \vspace{4pt}
+      \begin{exampleblock}{Query Performance}
+        \small
+        Columnar partitioning by
+        \texttt{toYYYYMM(date)} reduces I/O
+        by ${\sim}90\%$ for date-range scans.
+        Materialised views deliver
+        \textbf{sub-second} load times.
+      \end{exampleblock}
+  \end{columns}

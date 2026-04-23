@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep *)",
+      "Bash(cp \"/c/Users/INDU_Research/Developer/Internship Report/\"*.png \"/c/Users/INDU_Research/Developer/Internship Report/slides/\")",
+      "Bash(cp \"/c/Users/INDU_Research/Developer/Internship Report/\"*.jpg \"/c/Users/INDU_Research/Developer/Internship Report/slides/\")",
+      "Bash(/c/Users/INDU_Research/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe -interaction=nonstopmode -file-line-error slides.tex)",
+      "Bash(/c/Users/INDU_Research/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe -interaction=nonstopmode slides.tex)",
+      "Bash(python3 *)"
+    ]
+  }
+}

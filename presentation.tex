@@ -1,0 +1,1926 @@
+% !TeX program = pdflatex
+\documentclass[12pt, a4paper]{report}
+
+% ─── PACKAGES ───────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{parskip}
+
+\usetikzlibrary{
+  shapes.geometric, arrows.meta, positioning,
+  calc, fit, backgrounds, decorations.pathreplacing
+}
+
+% ─── COLOURS ────────────────────────────────────────────────────────────────
+\definecolor{primary}{HTML}{1A1A2E}
+\definecolor{accent}{HTML}{0F3460}
+\definecolor{highlight}{HTML}{E94560}
+\definecolor{linkblue}{HTML}{0984E3}
+\definecolor{codebg}{HTML}{F5F5F5}
+\definecolor{codegreen}{HTML}{00B894}
+\definecolor{codegray}{HTML}{636E72}
+
+% ─── TIKZ STYLES ───────────────────────────────────────────────────────────
+\tikzset{
+  flowstep/.style={
+    rectangle, rounded corners, draw=primary, fill=primary!85, text=white,
+    minimum width=2.8cm, minimum height=1cm, align=center
+  },
+  det/.style={
+    diamond, draw=accent, fill=accent!20, text=black, inner sep=2pt, align=center
+  },
+  ag/.style={
+    rectangle, draw=primary, rounded corners, minimum width=2.2cm,
+    minimum height=0.9cm, align=center
+  }
+}
+
+% ─── HYPERLINKS ─────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=linkblue,
+  citecolor=accent,
+  pdfauthor={Indu Shekhar Jha},
+  pdftitle={Internship Report},
+}
+
+% ─── HEADER / FOOTER ───────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small Internship Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% ─── CHAPTER FORMATTING ────────────────────────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primary}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{accent}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{accent!80}}
+  {\thesubsection}{1em}{}
+
+% ─── CODE LISTING STYLE ────────────────────────────────────────────────────
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{codegray}\itshape,
+  stringstyle=\color{codegreen},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{codegray!30},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=8pt,
+  tabsize=2,
+  showstringspaces=false,
+}
+
+% ─── SPACING ────────────────────────────────────────────────────────────────
+\onehalfspacing
+
+% ═══════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% Disable page anchors for front matter to avoid duplicate "page.1" targets
+\hypersetup{pageanchor=false}
+
+% ─── TITLE PAGE ────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \begin{center}
+
+    \vspace*{0.5cm}
+
+    % University Name
+    {\Large\bfseries Indian Institute of Information Technology Design and Manufacturing, Kurnool (IIITDM Kurnool)}\\[4pt]
+    {\large Department of Computer Science \& Engineering}\\[6pt]
+    \rule{\textwidth}{1.5pt}
+
+    \vspace{1.5cm}
+
+    % Report Title
+    {\Huge\bfseries\color{primary} Internship Report}\\[12pt]
+    {\LARGE\color{accent} AI-Powered Marketing Intelligence\\[4pt]
+    \& Automation Solutions}
+
+    \vspace{1.5cm}
+
+    % Decorative line
+    {\color{highlight}\rule{6cm}{2pt}}
+
+    \vspace{1.5cm}
+
+    % Student Info
+    \begin{minipage}[t]{0.45\textwidth}
+      \begin{flushleft}
+        {\large\bfseries Submitted By:}\\[6pt]
+        {\large Indu Shekhar Jha}\\
+        Roll No: 122CS0076\\
+        8th Semester Final Year B.Tech Student
+      \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+      \begin{flushright}
+        {\large\bfseries Under Guidance Of:}\\[6pt]
+        {\large Dr. N. Srinivas Nayak}\\
+        Associate Professor\\
+        Department of CSE
+      \end{flushright}
+    \end{minipage}
+
+    \vspace{1.5cm}
+
+    % Company Info
+    {\large\bfseries Company: 3Embed Pvt. Ltd. (Appscrip)}\\[4pt]
+    {\large Industry Mentor: Rahul Sharma, CEO (Appscrip)}\\[4pt]
+    {\large Internship Role: Python Developer / GTM Engineer Intern}
+
+    \vspace{1.5cm}
+
+    % Date
+    {\large Internship Duration: Jan 13, 2026 -- April 13, 2026}\\[8pt]
+    {\large Date of Submission: \today}
+
+    \vfill
+
+    % Bottom line
+    \rule{\textwidth}{1.5pt}
+
+  \end{center}
+\end{titlepage}
+
+% ─── CERTIFICATE PAGE ─────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\Large\bfseries\color{primary} CERTIFICATE}
+\end{center}
+\vspace{1cm}
+
+This is to certify that the Internship Report entitled \textbf{``AI-Powered
+Marketing Intelligence \& Automation Solutions''} submitted by
+\textbf{Indu Shekhar Jha} (Roll No: 122CS0076) is a record of bonafide work
+carried out during the internship at \textbf{3Embed Pvt. Ltd. (Appscrip)} from
+\textbf{Jan 13, 2026} to \textbf{April 13, 2026}, in partial fulfilment of the
+requirements for the award of the degree of \textbf{Bachelor of Technology
+in Computer Science \& Engineering} from \textbf{Indian Institute of Information Technology Design and Manufacturing, Kurnool (IIITDM Kurnool)}.
+
+\vspace{2.5cm}
+
+\begin{minipage}[t]{0.45\textwidth}
+  \begin{center}
+    \rule{5cm}{0.4pt}\\[4pt]
+    \textbf{Dr. N. Srinivas Nayak}\\
+    Associate Professor\\
+    Department of CSE
+  \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \begin{center}
+    \rule{5cm}{0.4pt}\\[4pt]
+    \textbf{Dr. N. Srinivas Nayak}\\
+    Head of Department, CSE\\
+    Indian Institute of Information Technology Design and Manufacturing, Kurnool (IIITDM Kurnool)
+  \end{center}
+\end{minipage}
+
+\vspace{2.5cm}
+
+\begin{center}
+  \rule{5cm}{0.4pt}\\[4pt]
+  \textbf{External Examiner}
+\end{center}
+
+% ─── DECLARATION ───────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\Large\bfseries\color{primary} DECLARATION}
+\end{center}
+\vspace{1cm}
+
+I hereby declare that the Internship Report entitled \textbf{``AI-Powered
+Marketing Intelligence \& Automation Solutions''} submitted to the
+\textbf{Department of Computer Science \& Engineering, Indian Institute of Information Technology Design and Manufacturing, Kurnool (IIITDM Kurnool)},
+is a record of original work done by me under the guidance of
+\textbf{Associate Professor Dr. N. Srinivas Nayak} and the industry mentorship of
+\textbf{Rahul Sharma (CEO, Appscrip)} at \textbf{3Embed Pvt. Ltd. (Appscrip)}
+
+This work has not been submitted elsewhere for the award of any other
+degree or diploma. All sources of information have been duly acknowledged.
+
+\vspace{3cm}
+
+\begin{flushright}
+  \rule{5cm}{0.4pt}\\[4pt]
+  \textbf{Indu Shekhar Jha}\\
+  Roll No: 122CS0076\\
+  Date: \today
+\end{flushright}
+
+% ─── ACKNOWLEDGEMENT ──────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\Large\bfseries\color{primary} ACKNOWLEDGEMENT}
+\end{center}
+\vspace{1cm}
+
+I would like to express my sincere gratitude to all those who contributed
+to the successful completion of this internship.
+
+I am deeply grateful to my faculty guide, \textbf{Associate Professor Dr. N. Srinivas Nayak},
+for the continuous support, guidance, and encouragement throughout the
+internship period.
+
+I extend my heartfelt thanks to my industry mentor, \textbf{Rahul Sharma, CEO (Appscrip)},
+at \textbf{3Embed Pvt. Ltd. (Appscrip)}, for providing valuable insights,
+technical direction, and real-world exposure that greatly enriched my
+learning experience.
+
+I also wish to thank the \textbf{Head of Department} and the entire
+faculty of the \textbf{Department of Computer Science \& Engineering}
+for creating an environment that fosters academic and professional growth.
+
+Finally, I thank my family and friends for their unwavering support
+and encouragement.
+
+\vspace{2cm}
+
+\begin{flushright}
+  \textbf{Indu Shekhar Jha}\\
+  Roll No: 122CS0076
+\end{flushright}
+
+% ─── ABSTRACT ──────────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\Large\bfseries\color{primary} ABSTRACT}
+\end{center}
+\vspace{1cm}
+
+This report documents the work undertaken during a professional internship
+at \textbf{3Embed Pvt. Ltd. (Appscrip)}, where the focus was on designing and
+developing AI-powered marketing intelligence and automation solutions.
+
+Over the course of the internship, four major projects were delivered:
+(1) a \textbf{Marketing GEO Dashboard} providing visibility into AI-driven
+search performance across multiple LLM providers and geographical regions;
+(2) a \textbf{Marketing SEO Analytical Dashboard} consolidating traffic,
+lead generation, page speed, Google ranking, and competitor intelligence
+from six third-party data providers; (3) \textbf{Organisational Automation
+Pipelines} for LinkedIn profile scraping with Ideal Customer Profile (ICP)
+evaluation and e-commerce product data extraction; and (4) an
+\textbf{Agentic SEO Audit Report Workflow} that employs a multi-agent
+AI architecture to produce comprehensive SEO audit reports.
+
+The technology stack employed includes Python, FastAPI, Apache Kafka,
+ClickHouse, Supabase, Playwright, and OpenAI LLMs. The projects
+demonstrate the practical application of event-driven architectures,
+agentic AI design patterns, multi-API data orchestration, and
+large language model integration in solving real-world business
+challenges in the digital marketing domain.
+
+\vspace{1cm}
+\noindent\textbf{Keywords:} Generative Engine Optimisation, SEO Analytics,
+Agentic AI, LLM Integration, Web Scraping, Event-Driven Architecture,
+Marketing Automation, Ideal Customer Profile.
+
+% ─── TABLE OF CONTENTS ────────────────────────────────────────────────────
+\newpage
+% Re-enable page anchors for the main document so hyperlinks work normally
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+% ─── LIST OF FIGURES ──────────────────────────────────────────────────────
+\newpage
+\listoffigures
+
+% ─── LIST OF TABLES ───────────────────────────────────────────────────────
+\listoftables
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                          CHAPTER 1 : INTRODUCTION
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Introduction}
+
+\section{About the Organisation}
+
+\textbf{3Embed Pvt. Ltd. (Appscrip)} is a technology company specialising in
+AI-driven marketing solutions. The organisation develops software products
+that help businesses optimise their digital presence across traditional
+search engines as well as emerging AI-powered search platforms such as
+ChatGPT, Google Gemini, and Perplexity AI.
+
+The company operates at the intersection of artificial intelligence and
+digital marketing, providing tools for search engine optimisation (SEO),
+generative engine optimisation (GEO), lead generation, and competitive
+intelligence.
+
+\section{Internship Objectives}
+
+The primary objectives of this internship were:
+
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=4pt]
+  \item To gain hands-on experience in designing and developing
+        production-grade software systems.
+  \item To understand and implement event-driven architectures and
+        microservices patterns.
+  \item To explore the application of large language models (LLMs) in
+        marketing analytics and automation.
+  \item To develop skills in multi-API data integration and orchestration.
+  \item To learn agentic AI workflow design and implementation.
+  \item To contribute to real business projects with measurable impact.
+\end{enumerate}
+
+\section{Scope of Work}
+
+During the internship, four major projects were undertaken, each addressing
+a distinct business need within the marketing technology domain. Table
+\ref{tab:project-overview} provides a high-level summary of all projects.
+
+\begin{table}[H]
+  \centering
+  \caption{Overview of Internship Projects}
+  \label{tab:project-overview}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{c l X c}
+    \toprule
+    \textbf{No.} & \textbf{Project} & \textbf{Description} & \textbf{Type} \\
+    \midrule
+    01 & GEO Dashboard &
+      Web application for AI search visibility across LLM providers
+      and geographies &
+      Web App \\
+    02 & SEO Dashboard &
+      Analytics platform consolidating traffic, leads, page speed,
+      rankings, and competitor data &
+      Web App \\
+    03 & Automation Pipelines &
+      LinkedIn ICP evaluation pipeline and e-commerce product data
+      scraper &
+      Backend \\
+    04 & Agentic SEO Audit &
+      Multi-agent workflow producing comprehensive SEO audit reports
+      in multiple formats &
+      AI Workflow \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Report Organisation}
+
+This report is organised as follows:
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Chapter 1} introduces the organisation, objectives,
+        and scope.
+  \item \textbf{Chapter 2} covers the literature review and background
+        technologies.
+  \item \textbf{Chapter 3} details the Marketing GEO Dashboard.
+  \item \textbf{Chapter 4} describes the SEO Analytical Dashboard.
+  \item \textbf{Chapter 5} presents the Organisational Automation Pipelines.
+  \item \textbf{Chapter 6} explains the Agentic SEO Audit Workflow.
+  \item \textbf{Chapter 7} provides a comprehensive technology stack
+        overview.
+  \item \textbf{Chapter 8} discusses challenges, learnings, and
+        conclusions.
+\end{itemize}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                  CHAPTER 2 : LITERATURE REVIEW & BACKGROUND
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Literature Review \& Background Technologies}
+
+\section{Generative Engine Optimisation (GEO)}
+
+Generative Engine Optimisation (GEO) is an emerging discipline that focuses
+on optimising content and digital presence for AI-powered search engines.
+Unlike traditional SEO, which targets keyword rankings on search engine
+result pages (SERPs), GEO aims to ensure that a brand is accurately and
+prominently represented in responses generated by large language models
+such as ChatGPT, Google Gemini, Perplexity AI, and Anthropic Claude.
+
+As AI-driven search engines gain mainstream adoption, the ability to
+influence and monitor how these systems reference brands, products, and
+services has become a critical marketing capability. GEO encompasses
+strategies for content structuring, authority building, and monitoring
+AI-generated mentions across multiple providers and geographies.
+
+\section{Search Engine Optimisation (SEO) Analytics}
+
+SEO analytics involves the systematic collection, measurement, and
+analysis of data related to a website's search engine performance. Key
+metrics include:
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Organic Traffic:} Volume of visitors arriving through
+        non-paid search results.
+  \item \textbf{Keyword Rankings:} Positions held for target keywords
+        on SERPs.
+  \item \textbf{Core Web Vitals:} Google's metrics for user experience
+        --- Largest Contentful Paint (LCP), First Input Delay (FID),
+        and Cumulative Layout Shift (CLS).
+  \item \textbf{Backlink Profile:} Quantity and quality of external
+        links pointing to the domain.
+  \item \textbf{Competitor Benchmarking:} Comparative analysis against
+        competing domains.
+\end{itemize}
+
+\section{Event-Driven Architecture}
+
+Event-driven architecture (EDA) is a software design pattern in which
+the flow of the program is determined by events. In the context of this
+internship, Apache Kafka was used as the central event streaming platform
+to decouple data producers (API integrations) from data consumers
+(analytics engines and dashboards).
+
+Key advantages of EDA in this context include:
+\begin{enumerate}[itemsep=3pt]
+  \item Real-time data processing and dashboard updates.
+  \item Horizontal scalability for handling high-volume data streams.
+  \item Loose coupling between system components.
+  \item Fault tolerance through message persistence and replay capability.
+\end{enumerate}
+
+\section{Agentic AI Systems}
+
+Agentic AI refers to systems where multiple specialised AI agents
+collaborate autonomously to accomplish complex tasks. Each agent is
+responsible for a distinct subtask and can communicate with other agents,
+access external tools, and make independent decisions.
+
+In the context of this internship, agentic AI was applied to SEO auditing,
+where eight specialised agents each handle a different dimension of the
+audit process --- from page scraping to opportunity prioritisation ---
+producing a comprehensive report without human intervention between stages.
+
+\section{Key Technologies}
+
+Table \ref{tab:tech-background} summarises the key technologies used
+across all projects.
+
+\begin{table}[H]
+  \centering
+  \caption{Key Technologies and Their Roles}
+  \label{tab:tech-background}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technology} & \textbf{Category} & \textbf{Role in Projects} \\
+    \midrule
+    Python & Language & Primary programming language for all backend
+      systems and automation scripts \\
+    FastAPI & Framework & High-performance asynchronous API framework
+      for building RESTful services \\
+    Apache Kafka & Message Bus & Event streaming platform for real-time
+      data ingestion and processing \\
+    ClickHouse & Database & Columnar OLAP database for high-speed
+      analytical queries \\
+    Supabase & Database & PostgreSQL-based platform providing
+      authentication, storage, and real-time APIs \\
+    Playwright & Automation & Headless browser automation framework
+      for web scraping \\
+    OpenAI API & AI/LLM & Large language model API for ICP evaluation,
+      content analysis, and recommendations \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                    CHAPTER 3 : MARKETING GEO DASHBOARD
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Marketing GEO Dashboard}
+
+\section{Problem Statement}
+
+Organisations lacked visibility into how their brand appears across
+AI-driven search engines in different geographical regions. With the rapid
+adoption of platforms like ChatGPT, Gemini, and Perplexity as primary
+information sources, marketing teams had no standardised way to track,
+measure, or optimise their AI search presence.
+
+\section{Objectives}
+
+\begin{enumerate}[itemsep=4pt]
+  \item Provide real-time visibility into AI search performance across
+        multiple LLM providers.
+  \item Enable geographical analysis of brand mentions and rankings.
+  \item Perform automated competitor analysis in the AI search landscape.
+  \item Deliver keyword-based ranking across different AI engines.
+  \item Generate personalised optimisation recommendations per website.
+\end{enumerate}
+
+\section{System Architecture}
+
+The GEO Dashboard follows a layered architecture comprising data
+collection, processing, recommendation, and presentation layers.
+Figure \ref{fig:geo-arch} illustrates the high-level architecture.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.6cm and 0.8cm,
+    box/.style={
+      rounded corners=4pt, minimum height=0.8cm,
+      font=\small\bfseries, align=center, text=white, draw=none
+    },
+    arr/.style={-{Stealth[length=4pt]}, thick, gray!60}
+  ]
+    % Layer 1: LLM Providers
+    \node[box, fill=highlight, minimum width=2cm] (l1) at (0, 0) {ChatGPT};
+    \node[box, fill=highlight, minimum width=2cm] (l2) at (2.8, 0) {Gemini};
+    \node[box, fill=highlight, minimum width=2cm] (l3) at (5.6, 0) {Perplexity};
+    \node[box, fill=highlight, minimum width=2cm] (l4) at (8.4, 0) {Claude};
+    \node[font=\small, text=gray, anchor=east] at (-1.2, 0) {LLM APIs};
+
+    % Layer 2: Ingestion
+    \node[box, fill=accent, minimum width=10.4cm]
+      (ing) at (4.2, -1.5) {Data Ingestion \& Normalisation Layer};
+    \node[font=\small, text=gray, anchor=east] at (-1.2, -1.5) {Ingestion};
+    \draw[arr] (l1) -- (l1 |- ing.north);
+    \draw[arr] (l2) -- (l2 |- ing.north);
+    \draw[arr] (l3) -- (l3 |- ing.north);
+    \draw[arr] (l4) -- (l4 |- ing.north);
+
+    % Layer 3: Processing
+    \node[box, fill=primary!70, minimum width=2.2cm]
+      (p1) at (0.3, -3) {Visibility\\[-2pt]Scoring};
+    \node[box, fill=primary!70, minimum width=2.2cm]
+      (p2) at (3.1, -3) {Geo\\[-2pt]Mapping};
+    \node[box, fill=primary!70, minimum width=2.2cm]
+      (p3) at (5.9, -3) {Competitor\\[-2pt]Detection};
+    \node[box, fill=primary!70, minimum width=2.2cm]
+      (p4) at (8.7, -3) {Keyword\\[-2pt]Analyser};
+    \node[font=\small, text=gray, anchor=east] at (-1.2, -3) {Processing};
+    \draw[arr] (ing.south -| p1) -- (p1);
+    \draw[arr] (ing.south -| p2) -- (p2);
+    \draw[arr] (ing.south -| p3) -- (p3);
+    \draw[arr] (ing.south -| p4) -- (p4);
+
+    % Layer 4: Recommendation
+    \node[box, fill=primary, minimum width=10.4cm]
+      (rec) at (4.2, -4.5) {AI Recommendation Engine};
+    \node[font=\small, text=gray, anchor=east] at (-1.2, -4.5) {AI Engine};
+    \draw[arr] (p1) -- (p1 |- rec.north);
+    \draw[arr] (p2) -- (p2 |- rec.north);
+    \draw[arr] (p3) -- (p3 |- rec.north);
+    \draw[arr] (p4) -- (p4 |- rec.north);
+
+    % Layer 5: Frontend
+    \node[box, fill=accent!70, minimum width=10.4cm]
+      (ui) at (4.2, -6) {Interactive Web Dashboard};
+    \node[font=\small, text=gray, anchor=east] at (-1.2, -6) {Frontend};
+    \draw[arr] (rec) -- (ui);
+  \end{tikzpicture}
+  \caption{GEO Dashboard -- System Architecture}
+  \label{fig:geo-arch}
+\end{figure}
+
+\section{Key Features}
+
+\subsection{AI Visibility Scoring}
+
+The AI Visibility module quantifies how prominently a brand appears in
+responses generated by different LLM providers. The system queries each
+provider with a set of target keywords and analyses the responses to
+determine:
+
+\begin{itemize}[itemsep=3pt]
+  \item Whether the brand is mentioned in the response.
+  \item The position and prominence of the mention.
+  \item The sentiment and context of the mention.
+  \item Comparative presence against competitor brands.
+\end{itemize}
+
+\subsection{Geographical Analysis}
+
+The Geo Analysis module tracks how AI search behaviour varies across
+50+ countries and regions. This includes:
+
+\begin{itemize}[itemsep=3pt]
+  \item Region-specific query formulations.
+  \item Language-adjusted response analysis.
+  \item Geographical ranking variations per keyword.
+  \item Heatmap visualisation of global brand presence.
+\end{itemize}
+
+\subsection{Competitor Analysis}
+
+The system automatically identifies the top competing brands appearing
+in AI-generated responses for the same set of target queries. This
+enables marketing teams to understand their competitive position in
+the AI search landscape.
+
+\subsection{Keyword Ranking}
+
+Keywords are ranked by AI-engine frequency, relevance, and regional
+popularity. The system maintains historical ranking data to enable
+trend analysis and identify emerging opportunities.
+
+\subsection{Personalised Recommendations}
+
+An AI-powered recommendation engine analyses the collected data and
+generates website-specific GEO improvement strategies. Recommendations
+are prioritised by potential impact and implementation effort.
+
+\section{Feature Summary}
+
+Table \ref{tab:geo-features} summarises the key features of the GEO
+Dashboard along with their impact and complexity assessments.
+
+\begin{table}[H]
+  \centering
+  \caption{GEO Dashboard -- Feature Summary}
+  \label{tab:geo-features}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{l X c c}
+    \toprule
+    \textbf{Feature} & \textbf{Description} &
+    \textbf{Impact} & \textbf{Complexity} \\
+    \midrule
+    AI Visibility &
+      Quantifies brand presence across multiple LLM responses &
+      High & Medium \\
+    Geo Analysis &
+      Tracks search variations across 50+ countries &
+      High & High \\
+    Competitor Analysis &
+      Identifies competing brands in AI responses &
+      High & Medium \\
+    Keyword Ranking &
+      Ranks keywords by frequency, relevance, popularity &
+      Medium & Medium \\
+    Recommendations &
+      Personalised GEO improvement strategies &
+      High & High \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                  CHAPTER 4 : SEO ANALYTICAL DASHBOARD
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{SEO Analytical Dashboard}
+
+\section{Problem Statement}
+
+Marketing teams relied on multiple fragmented tools to assess website
+health, traffic trends, lead quality, and competitor performance. There
+was no single source of truth that consolidated all critical SEO metrics
+into a unified view, resulting in inefficient workflows and delayed
+decision-making.
+
+\section{Objectives}
+
+\begin{enumerate}[itemsep=4pt]
+  \item Consolidate data from 6+ third-party SEO and analytics providers.
+  \item Build a real-time analytics dashboard covering traffic, leads,
+        page speed, rankings, and competitor intelligence.
+  \item Implement a high-throughput data pipeline using event-driven
+        architecture.
+  \item Provide actionable insights through unified KPI visualisations.
+\end{enumerate}
+
+\section{Data Sources \& Integrations}
+
+The dashboard integrates with six external data providers, each
+contributing specific data dimensions. Table \ref{tab:seo-integrations}
+details these integrations.
+
+\begin{table}[H]
+  \centering
+  \caption{SEO Dashboard -- Data Source Integrations}
+  \label{tab:seo-integrations}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Integration} & \textbf{Category} &
+    \textbf{Data Provided} & \textbf{Protocol} \\
+    \midrule
+    Ahrefs & SEO Intelligence &
+      Domain rating, backlink profiles, organic keyword data &
+      REST API \\
+    SERP / Serper & Search Tracking &
+      Real-time SERP positions, featured snippets, SERP features &
+      REST API \\
+    Google PageSpeed & Performance &
+      Core Web Vitals (LCP, FID, CLS), performance scores &
+      REST API \\
+    DataForSEO & SEO Data &
+      Search volume, keyword difficulty, ranking distribution &
+      REST API \\
+    Isometric Agent & Analytics &
+      Custom engagement scores, proprietary metrics &
+      REST API \\
+    RudderStack & CDP &
+      User interaction events, session data, conversion funnels &
+      Webhook \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Infrastructure Architecture}
+
+The SEO Dashboard is built on an event-driven architecture using
+Apache Kafka as the central message bus. Figure \ref{fig:seo-arch}
+illustrates the infrastructure.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={
+      rounded corners=4pt, minimum height=0.8cm,
+      font=\small\bfseries, align=center, text=white, draw=none
+    },
+    arr/.style={-{Stealth[length=4pt]}, thick, gray!60}
+  ]
+    % Data Sources
+    \node[box, fill=highlight, minimum width=1.6cm] (s1) at (0, 0) {Ahrefs};
+    \node[box, fill=highlight, minimum width=1.6cm] (s2) at (2, 0) {Serper};
+    \node[box, fill=highlight, minimum width=1.6cm] (s3) at (4, 0) {PageSpd};
+    \node[box, fill=highlight, minimum width=1.6cm] (s4) at (6, 0) {D4SEO};
+    \node[box, fill=highlight, minimum width=1.6cm] (s5) at (8, 0) {Isomet};
+    \node[box, fill=highlight, minimum width=1.6cm] (s6) at (10, 0) {Rudder};
+
+    % Kafka
+    \node[box, fill=primary, minimum width=11.6cm, minimum height=1cm]
+      (kaf) at (5, -1.8) {Apache Kafka -- Event Streaming};
+    \draw[arr] (s1) -- (s1 |- kaf.north);
+    \draw[arr] (s2) -- (s2 |- kaf.north);
+    \draw[arr] (s3) -- (s3 |- kaf.north);
+    \draw[arr] (s4) -- (s4 |- kaf.north);
+    \draw[arr] (s5) -- (s5 |- kaf.north);
+    \draw[arr] (s6) -- (s6 |- kaf.north);
+
+    % FastAPI
+    \node[box, fill=accent, minimum width=11.6cm, minimum height=1cm]
+      (api) at (5, -3.5) {FastAPI -- RESTful Gateway};
+    \draw[arr] (kaf) -- (api);
+
+    % Storage
+    \node[box, fill=accent!60, minimum width=5.3cm, minimum height=1cm]
+      (clk) at (2.5, -5.2) {ClickHouse -- OLAP};
+    \node[box, fill=accent!60, minimum width=5.3cm, minimum height=1cm]
+      (sup) at (7.7, -5.2) {Supabase -- PostgreSQL};
+    \draw[arr] (api.south -| clk) -- (clk);
+    \draw[arr] (api.south -| sup) -- (sup);
+
+    % Dashboard
+    \node[box, fill=primary!70, minimum width=11.6cm, minimum height=1cm]
+      (ui) at (5, -6.9) {Interactive Analytics Dashboard};
+    \draw[arr] (clk) -- (clk |- ui.north);
+    \draw[arr] (sup) -- (sup |- ui.north);
+  \end{tikzpicture}
+  \caption{SEO Dashboard -- Infrastructure Architecture}
+  \label{fig:seo-arch}
+\end{figure}
+
+\section{Dashboard Modules}
+
+The dashboard comprises five primary analytical modules:
+
+\subsection{Traffic Analytics}
+
+Provides comprehensive traffic analysis including organic, referral,
+direct, and social traffic volumes. Historical trend analysis enables
+identification of traffic patterns and anomalies.
+
+\subsection{Lead Generation Metrics}
+
+Tracks lead volume, conversion rates, lead quality scores, and
+attribution data. Integrates with RudderStack event data to provide
+full-funnel visibility from first touch to conversion.
+
+\subsection{Page Speed Insights}
+
+Displays Core Web Vitals and performance scores from Google PageSpeed
+Insights. Provides page-level breakdowns and historical performance
+trends to identify regression.
+
+\subsection{Google Ranking Tracker}
+
+Monitors keyword positions on Google SERPs with daily tracking.
+Includes featured snippet detection, SERP feature tracking, and
+position change alerts.
+
+\subsection{Competitor Intelligence}
+
+Aggregates competitor data from Ahrefs and DataForSEO to provide
+comparative domain authority, backlink growth, keyword overlap, and
+content gap analysis.
+
+\section{SEO Dashboard Screenshots}
+
+The following figures are included in alphabetical order by file name.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_Architecture_Diagram.png}
+  \caption{SEO\_Architecture\_Diagram.png}
+  \label{fig:seo-architecture-diagram-file}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_dashboard.png}
+  \caption{SEO\_dashboard.png}
+  \label{fig:seo-dashboard-file}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_page_dashboard_leads.png}
+  \caption{SEO\_page\_dashboard\_leads.png}
+  \label{fig:seo-page-dashboard-leads-file}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_page_dashboard_postion_click.png}
+  \caption{SEO\_page\_dashboard\_postion\_click.png}
+  \label{fig:seo-page-dashboard-postion-click-file}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_page_dashboard_traffic_country_distribution..png}
+  \caption{SEO\_page\_dashboard\_traffic\_country\_distribution..png}
+  \label{fig:seo-page-dashboard-traffic-country-distribution-file}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{SEO_page_dashboard_traffic_sources.png}
+  \caption{SEO\_page\_dashboard\_traffic\_sources.png}
+  \label{fig:seo-page-dashboard-traffic-sources-file}
+\end{figure}
+
+\section{Infrastructure Details}
+
+\subsection{Apache Kafka}
+
+Kafka serves as the central nervous system of the data pipeline,
+handling event streaming from all six data providers. Topics are
+organised by data source, and consumer groups process events for
+storage in ClickHouse and Supabase.
+
+\subsection{ClickHouse}
+
+ClickHouse is used as the primary analytical data store due to its
+exceptional query performance on large datasets. Materialised views
+are employed to pre-aggregate frequently accessed metrics, enabling
+sub-second dashboard queries.
+
+\subsection{Supabase}
+
+Supabase provides the relational data layer for user management,
+configuration storage, and real-time API access. Its built-in
+authentication is used for dashboard access control.
+
+\subsection{FastAPI}
+
+FastAPI serves as the API gateway, handling incoming requests,
+business logic, and communication between the frontend dashboard
+and the backend data stores.
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%               CHAPTER 5 : ORGANISATIONAL AUTOMATION PIPELINES
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Organisational Automation Pipelines}
+
+\section{Overview}
+
+Two automation pipelines were developed to address specific operational
+needs within the organisation: a LinkedIn profile scraping and ICP
+evaluation pipeline, and an e-commerce product data scraper.
+
+\section{LinkedIn Profile Scraping \& ICP Evaluation Pipeline}
+
+\subsection{Objective}
+
+To automatically identify and qualify potential leads from LinkedIn
+post engagements by scraping interacting user profiles and evaluating
+them against the organisation's Ideal Customer Profile (ICP) criteria
+using AI.
+
+\subsection{Pipeline Architecture}
+
+Figure \ref{fig:linkedin-flow} illustrates the end-to-end pipeline flow.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    flowstep/.style={
+      rounded corners=4pt, minimum width=2cm, minimum height=1.2cm,
+      font=\footnotesize\bfseries, align=center, text=white, draw=none
+    },
+    arr/.style={-{Stealth[length=4pt]}, very thick, gray!50},
+    det/.style={rounded corners=3pt, fill=codebg, draw=gray!30,
+      minimum width=1.9cm, font=\scriptsize, align=center,
+      text=codegray, inner sep=3pt}
+  ]
+    \node[flowstep, fill=primary]   (s1) at (0, 0)   {Post URL};
+    \node[flowstep, fill=accent]    (s2) at (2.6, 0)  {Scraper};
+    \node[flowstep, fill=accent!70] (s3) at (5.2, 0)  {Extract};
+    \node[flowstep, fill=primary!70](s4) at (7.8, 0)  {Enrich};
+    \node[flowstep, fill=highlight] (s5) at (10.4, 0) {ICP Eval};
+    \node[flowstep, fill=codegreen!80!black] (s6) at (13, 0) {Export};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+    \draw[arr] (s5) -- (s6);
+
+    \node[det, below=0.3cm of s1] {LinkedIn\\post input};
+    \node[det, below=0.3cm of s2] {Playwright\\headless};
+    \node[det, below=0.3cm of s3] {Name, role,\\company};
+    \node[det, below=0.3cm of s4] {Size, industry,\\revenue};
+    \node[det, below=0.3cm of s5] {OpenAI LLM\\scoring};
+    \node[det, below=0.3cm of s6] {CSV/CRM\\output};
+  \end{tikzpicture}
+  \caption{LinkedIn ICP Evaluation Pipeline -- Flow Diagram}
+  \label{fig:linkedin-flow}
+\end{figure}
+
+\subsection{Pipeline Stages}
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Post Monitoring:} The pipeline accepts a LinkedIn post
+        URL as input and identifies all users who interacted with the
+        post (likes, comments, shares).
+
+  \item \textbf{Profile Scraping:} Using Playwright for headless browser
+        automation, the system navigates to each interacting user's
+        profile and extracts structured data including name, current
+        role, company, location, and connection count.
+
+  \item \textbf{Data Enrichment:} Scraped profiles are enriched with
+        additional company information such as company size, industry
+        vertical, estimated revenue, and technology stack.
+
+  \item \textbf{ICP Evaluation:} Each enriched profile is evaluated
+        against the organisation's ICP criteria using OpenAI's language
+        model. The LLM scores each contact on multiple dimensions
+        including role fit, company fit, and buying intent.
+
+  \item \textbf{Lead Classification \& Export:} Contacts are classified
+        into tiers (Hot, Warm, Cold) based on their ICP scores and
+        exported as structured CSV files or directly pushed to the
+        CRM system.
+\end{enumerate}
+
+\subsection{Technology Stack}
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Python:} Core programming language.
+  \item \textbf{Playwright:} Headless browser automation for scraping.
+  \item \textbf{OpenAI API:} LLM-based ICP evaluation and scoring.
+\end{itemize}
+
+\subsection{Performance Metrics}
+
+\begin{table}[H]
+  \centering
+  \caption{LinkedIn Pipeline -- Performance Metrics}
+  \label{tab:linkedin-metrics}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{l l}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    Profiles processed per run & \textasciitilde200 \\
+    Average enrichment time & 1.2 seconds/profile \\
+    ICP scoring accuracy & 87\%+ (vs manual review) \\
+    Output formats & CSV, CRM push \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{E-Commerce Product Data Scraper}
+
+\subsection{Objective}
+
+To develop an automated solution for extracting and categorising
+structured product data from an internal e-commerce platform, enabling
+data-driven product analytics and catalogue management.
+
+\subsection{Pipeline Stages}
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Page Crawling:} Systematically crawl all product pages
+        on the internal e-commerce platform.
+  \item \textbf{Data Extraction:} Parse structured product attributes
+        including name, price, description, specifications, images,
+        and availability.
+  \item \textbf{Categorisation:} Automatically categorise products into
+        the existing taxonomy based on extracted attributes.
+  \item \textbf{Validation \& Deduplication:} Validate extracted data
+        for completeness and remove duplicate entries.
+  \item \textbf{Storage \& Reporting:} Store structured data in a
+        database and generate category-level reports.
+\end{enumerate}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                CHAPTER 6 : AGENTIC SEO AUDIT WORKFLOW
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Agentic SEO Audit Report Workflow}
+
+\section{Problem Statement}
+
+Conducting a comprehensive SEO audit requires expertise across multiple
+domains --- technical SEO, content analysis, competitor intelligence, and
+keyword strategy. Manual audits are time-consuming, inconsistent, and
+difficult to scale. An automated, AI-driven approach was needed to
+produce thorough, standardised audit reports efficiently.
+
+\section{Solution Overview}
+
+An agentic AI workflow was designed and implemented that takes a single
+URL as input and produces a comprehensive SEO audit report in multiple
+output formats (PDF, HTML, JSON). The system employs eight specialised
+AI agents, each responsible for a distinct dimension of the audit.
+
+\section{Agent Architecture}
+
+Figure \ref{fig:agent-arch} illustrates the multi-agent pipeline
+architecture.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    ag/.style={
+      rounded corners=4pt, minimum width=1.8cm, minimum height=1.2cm,
+      font=\footnotesize\bfseries, align=center, text=white, draw=none
+    },
+    arr/.style={-{Stealth[length=4pt]}, thick, gray!50},
+    darr/.style={-{Stealth[length=4pt]}, thick, highlight, dashed}
+  ]
+    \node[ag, fill=primary] (inp) at (0, 0) {Input\\URL};
+    \node[ag, fill=highlight] (a1) at (2.6, 1.2) {Page\\Scraper};
+    \node[ag, fill=accent]    (a2) at (2.6,-1.2) {Sitemap\\Agent};
+    \node[ag, fill=accent!70] (a3) at (5.2, 1.2) {On-Page\\SEO};
+    \node[ag, fill=primary!70](a4) at (5.2,-1.2) {ICP\\Agent};
+    \node[ag, fill=highlight!80](a5) at (7.8, 1.2) {Competitor\\Finder};
+    \node[ag, fill=codegreen!80!black](a6) at (7.8,-1.2) {Keyword\\Gap};
+    \node[ag, fill=accent]    (a7) at (10.4, 0)  {Bench-\\mark};
+    \node[ag, fill=primary]   (out) at (13, 0) {Audit\\Report};
+
+    \draw[arr] (inp) -- (a1);
+    \draw[arr] (inp) -- (a2);
+    \draw[arr] (a1) -- (a3);
+    \draw[arr] (a2) -- (a4);
+    \draw[arr] (a3) -- (a5);
+    \draw[arr] (a4) -- (a6);
+    \draw[arr] (a5) -- (a7);
+    \draw[arr] (a6) -- (a7);
+    \draw[arr] (a7) -- (out);
+    \draw[darr] (a1) -- (a4);
+    \draw[darr] (a3) -- (a6);
+  \end{tikzpicture}
+  \caption{Agentic SEO Audit -- Multi-Agent Pipeline Architecture}
+  \label{fig:agent-arch}
+\end{figure}
+
+\section{Agent Descriptions}
+
+Table \ref{tab:agent-details} provides detailed descriptions of each
+agent's responsibilities, tools, and outputs.
+
+\begin{table}[H]
+  \centering
+  \caption{Agentic SEO Audit -- Agent Details}
+  \label{tab:agent-details}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{c l X l l}
+    \toprule
+    \textbf{\#} & \textbf{Agent} & \textbf{Responsibility} &
+    \textbf{Tools} & \textbf{Output} \\
+    \midrule
+    1 & Page Scraper &
+      Extracts full HTML content, metadata, headings, images, and links
+      from the target landing page &
+      Playwright & HTML Data \\
+    2 & Sitemap Extractor &
+      Discovers and parses XML sitemaps to map the complete site
+      structure &
+      HTTP & Site Map \\
+    3 & On-Page Analyser &
+      Evaluates title tags, meta descriptions, heading hierarchy,
+      internal links, and structured data &
+      PageSpeed & Score Card \\
+    4 & ICP Identifier &
+      Infers the target audience and buyer persona from content
+      analysis using LLM &
+      OpenAI & Persona \\
+    5 & Competitor Finder &
+      Discovers competing domains ranking for similar keywords
+      through search analysis &
+      Serper & Comp. List \\
+    6 & Keyword Gap Analyser &
+      Identifies keywords that competitors rank for but the target
+      domain does not &
+      Ahrefs & Gap Report \\
+    7 & Benchmarker &
+      Scores the target website against competitors across all
+      SEO dimensions &
+      All above & Benchmark \\
+    8 & Prioritiser &
+      Ranks all findings by potential impact, implementation effort,
+      and strategic value &
+      OpenAI & Action Plan \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Inter-Agent Communication}
+
+Agents communicate through a shared context object that accumulates
+findings as the pipeline progresses. Key inter-agent data flows include:
+
+\begin{itemize}[itemsep=3pt]
+  \item The \textbf{Page Scraper} shares extracted content with the
+        \textbf{ICP Identifier} for audience inference.
+  \item The \textbf{On-Page Analyser} provides keyword data to the
+        \textbf{Keyword Gap Analyser} for comparative analysis.
+  \item The \textbf{Competitor Finder} feeds discovered domains to
+        the \textbf{Keyword Gap Analyser} for gap identification.
+  \item All agents contribute findings to the \textbf{Benchmarker}
+        for comprehensive scoring.
+\end{itemize}
+
+\section{Output Formats}
+
+The workflow generates audit reports in three formats:
+
+\begin{enumerate}[itemsep=3pt]
+  \item \textbf{PDF Report:} A professionally formatted document
+        suitable for client presentations and stakeholder reviews.
+  \item \textbf{HTML Dashboard:} An interactive web-based report
+        with expandable sections and visual charts.
+  \item \textbf{JSON API Response:} A structured data format for
+        programmatic access and integration with other systems.
+\end{enumerate}
+
+\section{Tools \& APIs Used}
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Ahrefs API:} Backlink data, keyword rankings, and
+        domain authority metrics.
+  \item \textbf{Serper API:} Real-time Google search results for
+        competitor discovery.
+  \item \textbf{Google PageSpeed API:} Core Web Vitals and performance
+        analysis.
+  \item \textbf{Playwright:} Headless browser for dynamic page rendering
+        and content extraction.
+  \item \textbf{OpenAI LLM:} Natural language analysis for ICP
+        identification, content evaluation, and opportunity
+        prioritisation.
+\end{itemize}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                    CHAPTER 7 : TECHNOLOGY STACK OVERVIEW
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Technology Stack Overview}
+
+\section{Comprehensive Stack}
+
+Table \ref{tab:full-stack} provides a comprehensive overview of all
+technologies used across the four projects.
+
+\begin{table}[H]
+  \centering
+  \caption{Complete Technology Stack}
+  \label{tab:full-stack}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{l l X l}
+    \toprule
+    \textbf{Technology} & \textbf{Category} &
+    \textbf{Purpose} & \textbf{Projects} \\
+    \midrule
+    Python & Language &
+      Primary backend language for all systems &
+      All \\
+    FastAPI & Framework &
+      Asynchronous REST API framework &
+      P1, P2 \\
+    Apache Kafka & Message Bus &
+      Event streaming and real-time data pipeline &
+      P2 \\
+    ClickHouse & Database &
+      Columnar OLAP for analytical queries &
+      P2 \\
+    Supabase & Database &
+      PostgreSQL with auth and real-time APIs &
+      P2 \\
+    Playwright & Automation &
+      Headless browser for web scraping &
+      P3, P4 \\
+    OpenAI API & AI/LLM &
+      Language model for analysis and evaluation &
+      P3, P4 \\
+    Ahrefs API & SEO &
+      Backlink and keyword intelligence &
+      P2, P4 \\
+    Serper API & Search &
+      Real-time SERP data &
+      P2, P4 \\
+    Google PageSpeed & Performance &
+      Core Web Vitals analysis &
+      P2, P4 \\
+    DataForSEO & SEO &
+      Comprehensive SEO data &
+      P2 \\
+    RudderStack & CDP &
+      Customer data platform and event tracking &
+      P2 \\
+    Isometric Agent & Analytics &
+      Proprietary engagement scoring &
+      P2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Project-Technology Mapping}
+
+Table \ref{tab:project-tech-map} shows which technologies were
+used in each project.
+
+\begin{table}[H]
+  \centering
+  \caption{Project-Technology Mapping}
+  \label{tab:project-tech-map}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Technology} &
+    \textbf{GEO Dash} & \textbf{SEO Dash} &
+    \textbf{Automation} & \textbf{Agentic Audit} \\
+    \midrule
+    Python        & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+    FastAPI       & $\bullet$ & $\bullet$ &           &           \\
+    Kafka         &           & $\bullet$ &           &           \\
+    ClickHouse    &           & $\bullet$ &           &           \\
+    Supabase      &           & $\bullet$ &           &           \\
+    Playwright    &           &           & $\bullet$ & $\bullet$ \\
+    OpenAI API    & $\bullet$ &           & $\bullet$ & $\bullet$ \\
+    Ahrefs        &           & $\bullet$ &           & $\bullet$ \\
+    Serper        &           & $\bullet$ &           & $\bullet$ \\
+    PageSpeed API &           & $\bullet$ &           & $\bullet$ \\
+    DataForSEO    &           & $\bullet$ &           &           \\
+    RudderStack   &           & $\bullet$ &           &           \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Architecture Patterns}
+
+The following architecture patterns were employed across the projects:
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Event-Driven Microservices:} Used in the SEO Dashboard
+        where Kafka decouples data producers from consumers, enabling
+        independent scaling and fault tolerance.
+
+  \item \textbf{Agentic AI Workflows:} Applied in the SEO Audit system
+        where multiple specialised AI agents collaborate through a
+        shared context to produce comprehensive outputs.
+
+  \item \textbf{OLAP Analytics:} ClickHouse's columnar storage enables
+        sub-second analytical queries on large datasets for real-time
+        dashboard rendering.
+
+  \item \textbf{Headless Browser Automation:} Playwright-based scraping
+        provides reliable data extraction from dynamic, JavaScript-heavy
+        web pages.
+\end{enumerate}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%             CHAPTER 8 : CHALLENGES, LEARNINGS & CONCLUSION
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter{Challenges, Learnings \& Conclusion}
+
+\section{Challenges Encountered}
+
+Table \ref{tab:challenges} summarises the major challenges encountered
+during the internship and the corresponding solutions implemented.
+
+\begin{table}[H]
+  \centering
+  \caption{Challenges and Solutions}
+  \label{tab:challenges}
+  \renewcommand{\arraystretch}{1.5}
+  \small
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Challenge} & \textbf{Description} & \textbf{Solution} \\
+    \midrule
+    API Rate Limiting &
+      Multiple LLM provider APIs enforced strict rate limits, causing
+      data gaps in geo-analysis results &
+      Implemented exponential backoff with request queuing and
+      provider-specific rate limiters \\
+    Anti-Scraping &
+      LinkedIn's anti-scraping mechanisms blocked automated profile
+      extraction at scale &
+      Used Playwright with human-like delays, session rotation,
+      and browser fingerprint randomisation \\
+    Data Inconsistency &
+      Six third-party SEO providers returned data in different
+      schemas and formats &
+      Built a normalisation layer with unified data models and
+      Kafka-based ETL pipeline \\
+    Agent Coordination &
+      Managing dependencies and data flow between eight autonomous
+      agents in the SEO audit pipeline &
+      Designed a DAG-based orchestrator with shared context objects
+      and dependency resolution \\
+    Query Performance &
+      High-volume analytical queries in ClickHouse needed to support
+      real-time dashboard rendering &
+      Leveraged materialised views and columnar partitioning
+      strategies for sub-second query times \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Key Learnings}
+
+\subsection{Technical Learnings}
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Event-Driven Architecture:} Gained hands-on experience
+        with Apache Kafka for building real-time data pipelines capable
+        of handling high-throughput event streams from multiple sources.
+
+  \item \textbf{Agentic AI Design:} Learned to decompose complex
+        analytical workflows into autonomous, collaborating AI agents
+        with well-defined responsibilities and communication protocols.
+
+  \item \textbf{Multi-API Integration:} Developed expertise in
+        integrating and normalising data from six heterogeneous API
+        providers with different schemas, rate limits, and data formats.
+
+  \item \textbf{Web Scraping at Scale:} Built robust scraping solutions
+        capable of handling anti-bot measures, rate limits, dynamic
+        content rendering, and edge cases.
+
+  \item \textbf{OLAP Analytics:} Designed ClickHouse table schemas and
+        materialised views optimised for sub-second analytical queries
+        on large datasets.
+
+  \item \textbf{LLM Prompt Engineering:} Crafted precise, structured
+        prompts for ICP evaluation and SEO content analysis, achieving
+        87\%+ accuracy against manual expert review.
+\end{enumerate}
+
+\subsection{Professional Learnings}
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Product Thinking:} Learned to translate business
+        requirements into scalable technical solutions aligned with
+        organisational goals.
+
+  \item \textbf{Stakeholder Communication:} Regularly presented
+        progress updates and demos to cross-functional teams including
+        marketing, product, and engineering.
+
+  \item \textbf{Agile Methodology:} Worked in sprint cycles with
+        iterative development, code reviews, and continuous feedback
+        integration.
+
+  \item \textbf{System Design:} Designed system architectures balancing
+        performance, maintainability, scalability, and cost.
+
+  \item \textbf{Independent Ownership:} Took end-to-end ownership
+        of projects from requirements gathering and design through
+        implementation, testing, and deployment.
+
+  \item \textbf{Domain Knowledge:} Developed deep understanding of
+        SEO, GEO, digital marketing analytics, and the emerging
+        landscape of AI-powered search.
+\end{enumerate}
+
+\section{Future Scope}
+
+The following enhancements are proposed for future development:
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Advanced AI Models:} Integrate additional LLM providers
+        (Mistral, Llama) and fine-tune models for domain-specific SEO
+        analysis.
+
+  \item \textbf{Predictive Analytics:} Add time-series forecasting
+        capabilities for traffic trends, ranking changes, and
+        competitive movements.
+
+  \item \textbf{Real-Time Alerts:} Implement webhook-based alerting
+        for ranking drops, competitor surges, and performance anomalies.
+
+  \item \textbf{CRM Integration:} Connect the LinkedIn pipeline
+        directly to HubSpot or Salesforce for seamless lead handoff.
+
+  \item \textbf{Multi-Language GEO:} Extend the GEO Dashboard to
+        track AI search visibility in 20+ languages natively.
+\end{enumerate}
+
+\section{Conclusion}
+
+Over the course of this internship, four production-grade systems were
+designed and delivered, spanning AI-powered search analytics,
+comprehensive SEO intelligence, automated lead generation, and agentic
+AI workflows. Each project addressed a real business need, employed
+modern software engineering practices, and integrated cutting-edge AI
+capabilities.
+
+The work demonstrates practical proficiency in full-stack development,
+event-driven architectures, multi-API data orchestration, LLM-powered
+automation, and agentic system design --- all grounded in business-impactful
+applications within the digital marketing technology domain.
+
+The internship provided invaluable exposure to industry-standard
+development practices, cross-functional collaboration, and the
+application of emerging AI technologies to solve real-world challenges.
+The skills and knowledge acquired during this period form a strong
+foundation for a career in AI-driven software engineering.
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                           REFERENCES
+% ═══════════════════════════════════════════════════════════════════════════
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}[label={[\arabic*]}, itemsep=6pt]
+  \item Apache Kafka Documentation.
+        \url{https://kafka.apache.org/documentation/}
+
+  \item ClickHouse Documentation.
+        \url{https://clickhouse.com/docs/}
+
+  \item FastAPI Documentation.
+        \url{https://fastapi.tiangolo.com/}
+
+  \item Supabase Documentation.
+        \url{https://supabase.com/docs}
+
+  \item Playwright Documentation.
+        \url{https://playwright.dev/python/docs/intro}
+
+  \item OpenAI API Reference.
+        \url{https://platform.openai.com/docs/api-reference}
+
+  \item Ahrefs API Documentation.
+        \url{https://ahrefs.com/api}
+
+  \item Google PageSpeed Insights API.
+        \url{https://developers.google.com/speed/docs/insights/v5/get-started}
+
+  \item DataForSEO API Documentation.
+        \url{https://docs.dataforseo.com/}
+
+  \item Aggarwal, P., et al. ``GEO: Generative Engine Optimization.''
+        \textit{arXiv preprint arXiv:2311.09735}, 2023.
+
+  \item Moz. ``The Beginner's Guide to SEO.''
+        \url{https://moz.com/beginners-guide-to-seo}
+
+  \item Xi, Z., et al. ``The Rise and Potential of Large Language Model
+        Based Agents: A Survey.'' \textit{arXiv preprint arXiv:2309.07864},
+        2023.
+\end{enumerate}
+
+
+% ═══════════════════════════════════════════════════════════════════════════
+%                           APPENDIX
+% ═══════════════════════════════════════════════════════════════════════════
+\appendix
+\chapter{Project Timeline}
+
+\begin{table}[H]
+  \centering
+  \caption{Internship Project Timeline}
+  \label{tab:timeline}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{c l l X}
+    \toprule
+    \textbf{Phase} & \textbf{Period} & \textbf{Project} &
+    \textbf{Key Activities} \\
+    \midrule
+    Phase 1 & Weeks 1--3 & GEO Dashboard &
+      Requirements gathering, architecture design, LLM API integration,
+      visibility scoring module, geo-analysis implementation,
+      frontend development \\
+    Phase 2 & Weeks 4--7 & SEO Dashboard &
+      Kafka pipeline setup, API integrations (Ahrefs, Serper,
+      PageSpeed, DataForSEO, RudderStack), ClickHouse schema design,
+      dashboard development \\
+    Phase 3 & Weeks 8--10 & Automation Pipelines &
+      LinkedIn scraper development, Playwright automation, ICP
+      evaluation prompt engineering, e-commerce scraper
+      implementation \\
+    Phase 4 & Weeks 11--14 & Agentic SEO Audit &
+      Agent architecture design, individual agent development,
+      inter-agent communication, DAG orchestrator, report generation
+      in PDF/HTML/JSON \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    phase/.style={
+      rounded corners=4pt, minimum width=2.8cm, minimum height=0.7cm,
+      font=\footnotesize\bfseries, text=white, align=center, draw=none
+    }
+  ]
+    % Timeline
+    \draw[very thick, gray!30] (0, 0) -- (14, 0);
+
+    % Week markers
+    \foreach \w/\x in {1/0, 3/3, 4/3.5, 7/7, 8/7.5, 10/10, 11/10.5, 14/14}{
+      \draw[gray!40] (\x, -0.15) -- (\x, 0.15);
+    }
+
+    % Phase bars
+    \fill[primary, rounded corners=3pt]   (0, 0.4) rectangle (3, 1);
+    \fill[accent, rounded corners=3pt]    (3.5, 0.4) rectangle (7, 1);
+    \fill[highlight, rounded corners=3pt] (7.5, 0.4) rectangle (10, 1);
+    \fill[primary!70, rounded corners=3pt](10.5, 0.4) rectangle (14, 1);
+
+    % Phase labels
+    \node[font=\scriptsize\bfseries, text=white] at (1.5, 0.7) {GEO Dashboard};
+    \node[font=\scriptsize\bfseries, text=white] at (5.25, 0.7) {SEO Dashboard};
+    \node[font=\scriptsize\bfseries, text=white] at (8.75, 0.7) {Automation};
+    \node[font=\scriptsize\bfseries, text=white] at (12.25, 0.7) {Agentic Audit};
+
+    % Week labels
+    \node[font=\tiny, text=gray] at (0, -0.4) {Wk 1};
+    \node[font=\tiny, text=gray] at (3, -0.4) {Wk 3};
+    \node[font=\tiny, text=gray] at (3.5, -0.4) {Wk 4};
+    \node[font=\tiny, text=gray] at (7, -0.4) {Wk 7};
+    \node[font=\tiny, text=gray] at (7.5, -0.4) {Wk 8};
+    \node[font=\tiny, text=gray] at (10, -0.4) {Wk 10};
+    \node[font=\tiny, text=gray] at (10.5, -0.4) {Wk 11};
+    \node[font=\tiny, text=gray] at (14, -0.4) {Wk 14};
+  \end{tikzpicture}
+  \caption{Internship Timeline -- Gantt Chart}
+  \label{fig:gantt}
+\end{figure}
+
+
+\chapter{API Integration Details}
+
+\section{Ahrefs API}
+
+The Ahrefs API was used for backlink analysis and keyword intelligence.
+Key endpoints utilised include:
+
+\begin{table}[H]
+  \centering
+  \caption{Ahrefs API -- Endpoints Used}
+  \label{tab:ahrefs-endpoints}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Purpose} \\
+    \midrule
+    /v3/site-explorer/overview & GET &
+      Retrieve domain rating, backlink count, referring domains \\
+    /v3/site-explorer/organic-keywords & GET &
+      Fetch organic keyword rankings and search volumes \\
+    /v3/site-explorer/backlinks & GET &
+      List backlinks with anchor text and referring page data \\
+    /v3/keywords-explorer/overview & POST &
+      Get keyword difficulty, search volume, and CPC data \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Serper API}
+
+The Serper API provided real-time Google search results for competitor
+discovery and SERP tracking.
+
+\begin{table}[H]
+  \centering
+  \caption{Serper API -- Endpoints Used}
+  \label{tab:serper-endpoints}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Purpose} \\
+    \midrule
+    /search & POST &
+      Execute Google search queries and retrieve organic results \\
+    /news & POST &
+      Retrieve news results for brand monitoring \\
+    /scholar & POST &
+      Search academic sources for authority content \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Google PageSpeed Insights API}
+
+The PageSpeed API was used to analyse Core Web Vitals and overall
+page performance.
+
+\begin{table}[H]
+  \centering
+  \caption{PageSpeed API -- Metrics Collected}
+  \label{tab:pagespeed-metrics}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Metric} & \textbf{Type} & \textbf{Description} \\
+    \midrule
+    LCP & Core Web Vital &
+      Largest Contentful Paint -- measures loading performance \\
+    FID & Core Web Vital &
+      First Input Delay -- measures interactivity \\
+    CLS & Core Web Vital &
+      Cumulative Layout Shift -- measures visual stability \\
+    Performance Score & Lighthouse &
+      Overall performance score (0--100) \\
+    Accessibility Score & Lighthouse &
+      Accessibility compliance score (0--100) \\
+    SEO Score & Lighthouse &
+      SEO best practices compliance (0--100) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{DataForSEO API}
+
+DataForSEO provided comprehensive SEO data including keyword rankings,
+search volumes, and SERP features.
+
+\begin{table}[H]
+  \centering
+  \caption{DataForSEO API -- Endpoints Used}
+  \label{tab:d4seo-endpoints}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Purpose} \\
+    \midrule
+    /serp/google/organic/live & POST &
+      Live SERP results for specific keywords \\
+    /keywords\_data/google/search\_volume & POST &
+      Search volume and competition data \\
+    /domain\_analytics/technologies & POST &
+      Technology stack detection for competitor domains \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{RudderStack Integration}
+
+RudderStack served as the customer data platform, collecting user
+interaction events from the website and routing them to the analytics
+pipeline.
+
+\begin{table}[H]
+  \centering
+  \caption{RudderStack -- Event Types Tracked}
+  \label{tab:rudderstack-events}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Event Type} & \textbf{Category} & \textbf{Data Collected} \\
+    \midrule
+    Page View & Engagement &
+      URL, referrer, time on page, scroll depth \\
+    Button Click & Interaction &
+      Element ID, page context, timestamp \\
+    Form Submission & Conversion &
+      Form type, field data, submission status \\
+    Session Start & Session &
+      Device, browser, location, UTM parameters \\
+    Custom Event & Business &
+      Application-specific events and properties \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\chapter{Database Schema Design}
+
+\section{ClickHouse Tables}
+
+The following tables were designed in ClickHouse for the SEO
+Analytical Dashboard:
+
+\begin{lstlisting}[language=SQL, caption={ClickHouse -- Traffic Analytics Table}]
+CREATE TABLE traffic_analytics (
+    date          Date,
+    domain        String,
+    source        Enum8(
+                    'organic'=1, 'referral'=2,
+                    'direct'=3, 'social'=4
+                  ),
+    sessions      UInt32,
+    pageviews     UInt32,
+    bounce_rate   Float32,
+    avg_duration  Float32
+) ENGINE = MergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, date, source);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={ClickHouse -- Keyword Rankings Table}]
+CREATE TABLE keyword_rankings (
+    date          Date,
+    domain        String,
+    keyword       String,
+    position      UInt8,
+    search_volume UInt32,
+    difficulty    Float32,
+    url           String
+) ENGINE = MergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, keyword, date);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={ClickHouse -- Competitor Metrics Table}]
+CREATE TABLE competitor_metrics (
+    date              Date,
+    domain            String,
+    competitor_domain String,
+    domain_rating     Float32,
+    backlinks_count   UInt32,
+    organic_keywords  UInt32,
+    organic_traffic   UInt32
+) ENGINE = MergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, competitor_domain, date);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={ClickHouse -- Materialised View for Daily KPIs}]
+CREATE MATERIALIZED VIEW daily_kpi_mv
+ENGINE = SummingMergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, date)
+AS SELECT
+    date,
+    domain,
+    sum(sessions)  AS total_sessions,
+    sum(pageviews) AS total_pageviews,
+    avg(bounce_rate) AS avg_bounce_rate
+FROM traffic_analytics
+GROUP BY date, domain;
+\end{lstlisting}
+
+\section{Supabase Tables}
+
+The following PostgreSQL tables were maintained in Supabase:
+
+\begin{lstlisting}[language=SQL, caption={Supabase -- Users Table}]
+CREATE TABLE users (
+    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email       TEXT UNIQUE NOT NULL,
+    full_name   TEXT,
+    role        TEXT DEFAULT 'viewer',
+    created_at  TIMESTAMPTZ DEFAULT now(),
+    updated_at  TIMESTAMPTZ DEFAULT now()
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={Supabase -- Dashboard Configurations Table}]
+CREATE TABLE dashboard_configs (
+    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id     UUID REFERENCES users(id),
+    domain      TEXT NOT NULL,
+    config      JSONB NOT NULL DEFAULT '{}',
+    is_active   BOOLEAN DEFAULT true,
+    created_at  TIMESTAMPTZ DEFAULT now(),
+    updated_at  TIMESTAMPTZ DEFAULT now()
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={Supabase -- API Credentials Table}]
+CREATE TABLE api_credentials (
+    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id     UUID REFERENCES users(id),
+    provider    TEXT NOT NULL,
+    api_key     TEXT NOT NULL,
+    is_valid    BOOLEAN DEFAULT true,
+    last_used   TIMESTAMPTZ,
+    created_at  TIMESTAMPTZ DEFAULT now()
+);
+\end{lstlisting}
+
+
+\chapter{Glossary}
+
+\begin{table}[H]
+  \centering
+  \caption{Glossary of Terms}
+  \label{tab:glossary}
+  \renewcommand{\arraystretch}{1.5}
+  \small
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Term} & \textbf{Definition} \\
+    \midrule
+    API &
+      Application Programming Interface -- a set of protocols for
+      building and integrating software \\
+    CDP &
+      Customer Data Platform -- software that consolidates customer
+      data from multiple sources \\
+    CLS &
+      Cumulative Layout Shift -- a Core Web Vital measuring visual
+      stability \\
+    DAG &
+      Directed Acyclic Graph -- a graph structure used for task
+      dependency management \\
+    EDA &
+      Event-Driven Architecture -- a design pattern where program
+      flow is determined by events \\
+    ETL &
+      Extract, Transform, Load -- a data integration process \\
+    FID &
+      First Input Delay -- a Core Web Vital measuring interactivity \\
+    GEO &
+      Generative Engine Optimisation -- optimising content for
+      AI-powered search engines \\
+    ICP &
+      Ideal Customer Profile -- a description of the perfect
+      customer for a business \\
+    LCP &
+      Largest Contentful Paint -- a Core Web Vital measuring loading
+      performance \\
+    LLM &
+      Large Language Model -- an AI model trained on vast text data
+      for natural language tasks \\
+    OLAP &
+      Online Analytical Processing -- technology for complex
+      analytical queries \\
+    SEO &
+      Search Engine Optimisation -- improving website visibility in
+      search engine results \\
+    SERP &
+      Search Engine Results Page -- the page displayed by search
+      engines in response to a query \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\end{document}

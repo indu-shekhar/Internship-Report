@@ -1,0 +1,1029 @@
+% !TeX program = pdflatex
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+%% THEME
+\usetheme{Madrid}
+
+%% COLOURS
+\definecolor{primary}{HTML}{1A1A2E}
+\definecolor{accent}{HTML}{0F3460}
+\definecolor{highlight}{HTML}{E94560}
+\definecolor{tealgreen}{HTML}{00B894}
+\definecolor{codebg}{HTML}{F5F5F5}
+\definecolor{codegray}{HTML}{636E72}
+
+\usecolortheme[named=primary]{structure}
+\setbeamercolor{palette primary}{bg=primary, fg=white}
+\setbeamercolor{palette secondary}{bg=accent, fg=white}
+\setbeamercolor{palette tertiary}{bg=primary!85, fg=white}
+\setbeamercolor{palette quaternary}{bg=primary, fg=white}
+\setbeamercolor{block title}{bg=accent, fg=white}
+\setbeamercolor{block body}{bg=accent!8, fg=black}
+\setbeamercolor{block title alerted}{bg=highlight, fg=white}
+\setbeamercolor{block body alerted}{bg=highlight!8, fg=black}
+\setbeamercolor{block title example}{bg=tealgreen!75!black, fg=white}
+\setbeamercolor{block body example}{bg=tealgreen!8, fg=black}
+\setbeamercolor{alerted text}{fg=highlight}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+%% PACKAGES
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, bm, mathtools}
+\usepackage{booktabs, tabularx, array, multirow}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\usetikzlibrary{
+  shapes.geometric, arrows.meta, positioning,
+  calc, fit, backgrounds, decorations.pathreplacing
+}
+
+%% CODE LISTINGS
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\tiny,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{codegray}\itshape,
+  stringstyle=\color{tealgreen!80!black},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{codegray!30},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  numbersep=5pt,
+  tabsize=2,
+  showstringspaces=false,
+}
+
+%% TITLE
+\title[AI Marketing Intelligence]{%
+  \textbf{AI-Powered Marketing Intelligence}\\[4pt]
+  \& Automation Solutions}
+\subtitle{Internship Report Presentation}
+
+\author[Indu Shekhar Jha]{%
+  \textbf{Indu Shekhar Jha} \quad {\small Roll No: 122CS0076}\\[4pt]
+  {\small B.Tech CSE, 8th Semester $\cdot$
+  \textit{Under Guidance of} Dr.~N. Srinivas Nayak}}
+
+\institute[IIITDM Kurnool]{%
+  Indian Institute of Information Technology\\
+  Design \& Manufacturing, Kurnool\\[6pt]
+  {\small Company: \textbf{3Embed Pvt.\ Ltd.\ (Appscrip)} \quad
+  Mentor: \textbf{Rahul Sharma}, CEO}}
+
+\date{Jan~13 -- Apr~13,~2026 \quad|\quad \today}
+
+%% SECTION TOC FRAMES
+\AtBeginSection[]{
+  \begin{frame}[plain]
+    \frametitle{Outline}
+    \tableofcontents[currentsection, hideallsubsections]
+  \end{frame}
+}
+
+%=============================================================================
+\begin{document}
+%=============================================================================
+
+%% TITLE SLIDE
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+%% FULL OUTLINE
+\begin{frame}{Presentation Outline}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+%=============================================================================
+\section{Introduction}
+%=============================================================================
+
+\begin{frame}{Organisation \& Internship Context}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{3Embed Pvt.\ Ltd.\ (Appscrip)}
+        \begin{itemize}\setlength\itemsep{4pt}
+          \item AI-driven marketing technology company
+          \item Products span SEO, GEO, lead generation,
+                and competitive intelligence
+          \item Operates at the AI $\times$ Digital Marketing
+                intersection
+          \item Platforms targeted: ChatGPT, Gemini,
+                Perplexity AI, Anthropic Claude
+        \end{itemize}
+      \end{block}
+      \vspace{4pt}
+      \begin{block}{Role}
+        \textbf{Python Developer / GTM Engineer Intern}\\[2pt]
+        Duration: 14 weeks \quad Jan\,13\,--\,Apr\,13, 2026
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Primary Objectives}
+        \begin{enumerate}\setlength\itemsep{4pt}
+          \item Design production-grade AI systems
+          \item Implement event-driven architectures
+          \item Apply LLMs to marketing analytics
+          \item Multi-API data orchestration
+          \item Agentic AI workflow design
+          \item Deliver measurable business impact
+        \end{enumerate}
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Four Internship Projects --- Overview}
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{0.96\textwidth}{c l X c}
+    \toprule
+    \textbf{\#} & \textbf{Project} & \textbf{Description} &
+    \textbf{Type}\\
+    \midrule
+    P1 & GEO Dashboard &
+      Real-time AI search visibility across 4 LLM providers
+      \& 50+ geographies &
+      Web App \\
+    P2 & SEO Analytical Dashboard &
+      Unified analytics from 6 API providers: traffic, leads,
+      rankings, Core Web Vitals &
+      Web App \\
+    P3 & Automation Pipelines &
+      LinkedIn ICP evaluation pipeline + e-commerce
+      product scraper &
+      Backend \\
+    P4 & Agentic SEO Audit &
+      8-agent DAG pipeline producing comprehensive SEO audit
+      reports in PDF / HTML / JSON &
+      AI Workflow \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+%=============================================================================
+\section{Mathematical Foundations}
+%=============================================================================
+
+\begin{frame}{System Formalisation --- Core Notation}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \begin{block}{Domain Sets}
+        \begin{align*}
+          \mathcal{P} &= \{p_1,\ldots,p_m\}
+            &&\text{LLM providers}\\
+          \mathcal{K} &= \{k_1,\ldots,k_n\}
+            &&\text{target keywords}\\
+          \mathcal{G} &= \{g_1,\ldots,g_r\}
+            &&\text{geographic regions}\\
+          \mathcal{S} &= \{s_1,\ldots,s_6\}
+            &&\text{data source APIs}\\
+          \mathcal{A} &= \{a_1,\ldots,a_8\}
+            &&\text{AI agents}\\
+          \mathcal{D} &= \{d_1,\ldots,d_D\}
+            &&\text{ICP dimensions}
+        \end{align*}
+      \end{block}
+    \column{0.50\textwidth}
+      \begin{block}{Architecture Patterns Employed}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{c l l}
+          \toprule
+          & \textbf{Pattern} & \textbf{Used In}\\
+          \midrule
+          1 & Event-driven ETL (Kafka) & P2 \\
+          2 & Agentic DAG orchestration & P4 \\
+          3 & Multi-API schema fusion & P2, P4 \\
+          4 & LLM prompt engineering & P1, P3, P4 \\
+          5 & OLAP columnar analytics & P2 \\
+          6 & Headless browser automation & P3, P4 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Event-Driven Pipeline \& Agent DAG Models}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Kafka Throughput Model}
+        Total ingestion rate from $|\mathcal{S}|$ source APIs:
+        \[
+          \Lambda = \sum_{s \in \mathcal{S}} \lambda_s
+        \]
+        With $P$ Kafka partitions per topic and per-consumer
+        processing rate $\mu_c$, effective pipeline throughput:
+        \[
+          T_{\text{eff}} = \min\!\Bigl(P\cdot\mu_c,\;\Lambda\Bigr)
+        \]
+        Decoupling producers from consumers enables
+        \textbf{horizontal scaling} and \textbf{fault isolation}.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Agent Dependency DAG}
+        Pipeline $G=(V,E)$;\; $(a_i,a_j)\!\in\! E$
+        iff $a_j$ requires $\operatorname{Out}(a_i)$.\\[6pt]
+        \textbf{Shared Context Evolution:}
+        \[
+          \mathcal{C}^{(t)} = \mathcal{C}^{(t-1)} \cup
+            \operatorname{Out}\!\bigl(a_{\sigma(t)},\,
+              \mathcal{C}^{(t-1)}\bigr)
+        \]
+        $\sigma$ = topological order of $G$.\\[6pt]
+        \textbf{Earliest Start Time (Critical Path):}
+        \[
+          \mathrm{EST}(a_j) =
+            \max_{(a_i,a_j)\in E}
+            \bigl[\mathrm{EST}(a_i)+\tau(a_i)\bigr]
+        \]
+      \end{block}
+  \end{columns}
+\end{frame}
+
+%=============================================================================
+\section{Project 1: GEO Dashboard}
+%=============================================================================
+
+\begin{frame}{GEO Dashboard --- Problem \& Architecture}
+  \begin{columns}[T]
+    \column{0.40\textwidth}
+      \begin{alertblock}{Problem}
+        \small
+        No standardised metric to track brand representation
+        across AI search engines by geography.
+        Marketing teams had \textbf{zero visibility} into
+        how ChatGPT, Gemini, or Perplexity referenced
+        their brand.
+      \end{alertblock}
+      \vspace{4pt}
+      \begin{block}{Key Features}
+        \small
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item AI Visibility Scoring (4 providers)
+          \item Geo-analysis across 50+ countries
+          \item Automated competitor detection
+          \item Keyword-based ranking trends
+          \item AI-personalised recommendations
+        \end{itemize}
+      \end{block}
+    \column{0.57\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        box/.style={rounded corners=3pt, minimum height=0.62cm,
+          font=\footnotesize\bfseries, align=center,
+          text=white, draw=none},
+        arr/.style={-{Stealth[length=4pt]}, thick, gray!60},
+        scale=0.84, transform shape
+      ]
+        \node[box,fill=highlight,minimum width=1.6cm](l1)at(0,0){ChatGPT};
+        \node[box,fill=highlight,minimum width=1.6cm](l2)at(2.0,0){Gemini};
+        \node[box,fill=highlight,minimum width=1.6cm](l3)at(4.0,0){Perplexity};
+        \node[box,fill=highlight,minimum width=1.6cm](l4)at(6.0,0){Claude};
+        \node[box,fill=accent,minimum width=7.6cm,minimum height=0.7cm]
+          (ing)at(3.0,-1.4){Data Ingestion \& Normalisation};
+        \draw[arr](l1)--(l1|-ing.north);
+        \draw[arr](l2)--(l2|-ing.north);
+        \draw[arr](l3)--(l3|-ing.north);
+        \draw[arr](l4)--(l4|-ing.north);
+        \node[box,fill=primary!70,minimum width=1.6cm](p1)at(0.2,-2.8){Visibility\\Scoring};
+        \node[box,fill=primary!70,minimum width=1.6cm](p2)at(2.2,-2.8){Geo\\Mapping};
+        \node[box,fill=primary!70,minimum width=1.6cm](p3)at(4.0,-2.8){Competitor\\Detect};
+        \node[box,fill=primary!70,minimum width=1.6cm](p4)at(5.8,-2.8){Keyword\\Rank};
+        \draw[arr](ing.south-|p1)--(p1);
+        \draw[arr](ing.south-|p2)--(p2);
+        \draw[arr](ing.south-|p3)--(p3);
+        \draw[arr](ing.south-|p4)--(p4);
+        \node[box,fill=primary,minimum width=7.6cm,minimum height=0.7cm]
+          (rec)at(3.0,-4.2){AI Recommendation Engine (OpenAI)};
+        \draw[arr](p1)--(p1|-rec.north);
+        \draw[arr](p2)--(p2|-rec.north);
+        \draw[arr](p3)--(p3|-rec.north);
+        \draw[arr](p4)--(p4|-rec.north);
+        \node[box,fill=accent!70,minimum width=7.6cm,minimum height=0.7cm]
+          (ui)at(3.0,-5.4){Interactive Web Dashboard};
+        \draw[arr](rec)--(ui);
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{AI Visibility Score (AVS) --- Formal Definition}
+  \begin{block}{Definition 1 \quad Mention Indicator}
+    For brand $d$, provider $p_i \in \mathcal{P}$,
+    keyword $k_j \in \mathcal{K}$, region $g_l \in \mathcal{G}$:
+    \[
+      M(d,p_i,k_j,g_l) =
+      \begin{cases}
+        1 & \text{brand mentioned in LLM response}\\
+        0 & \text{otherwise}
+      \end{cases}
+    \]
+  \end{block}
+  \begin{block}{Definition 2 \quad Prominence \& Sentiment Scores}
+    \[
+      \rho(d,p_i,k_j,g_l) = \frac{1}{1 + r(d,p_i,k_j,g_l)} \in (0,1]
+      \qquad
+      \sigma(d,p_i,k_j,g_l) \in [-1,+1]
+    \]
+    where $r$ = ordinal position of the first brand mention.
+  \end{block}
+  \begin{alertblock}{AI Visibility Score}
+    \[
+      \operatorname{AVS}(d) =
+      \frac{1}{Z}
+      \sum_{i=1}^{|\mathcal{P}|}
+      \sum_{j=1}^{|\mathcal{K}|}
+      \sum_{l=1}^{|\mathcal{G}|}
+        \alpha_i\,\beta_j\,\gamma_l \cdot
+        M(d,p_i,k_j,g_l)\cdot
+        \rho(d,p_i,k_j,g_l)\cdot
+        \underbrace{\dfrac{1+\sigma(d,p_i,k_j,g_l)}{2}}_{\text{sentiment mapped to }[0,1]}
+    \]
+    $Z =
+      \bigl(\sum_i\alpha_i\bigr)
+      \bigl(\sum_j\beta_j\bigr)
+      \bigl(\sum_l\gamma_l\bigr)$ is the normalisation constant.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Geographic Visibility Index \& Competitor Benchmarking}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \begin{block}{Geographic Visibility Index (GVI)}
+        \[
+          \operatorname{GVI}(d,g_l) =
+          \frac{1}{|\mathcal{P}|\,|\mathcal{K}|}
+          \sum_{i=1}^{|\mathcal{P}|}
+          \sum_{j=1}^{|\mathcal{K}|}
+          M(d,p_i,k_j,g_l)\cdot\rho(d,p_i,k_j,g_l)
+        \]
+      \end{block}
+      \vspace{4pt}
+      \begin{block}{Relative Visibility Score (RVS)}
+        Against competitor set $\mathcal{C}$:
+        \[
+          \operatorname{RVS}(d,g_l)=
+          \frac{\operatorname{GVI}(d,g_l)}
+               {\displaystyle\max_{d'\in\mathcal{C}}
+                \operatorname{GVI}(d',g_l)}
+          \;\in\;(0,1]
+        \]
+        $\operatorname{RVS}=1$ implies regional market leadership.
+      \end{block}
+    \column{0.44\textwidth}
+      \begin{block}{Feature Impact Summary}
+        \renewcommand{\arraystretch}{1.3}
+        \footnotesize
+        \begin{tabular}{l c c}
+          \toprule
+          \textbf{Feature} & \textbf{Impact} & \textbf{Complexity}\\
+          \midrule
+          AVS Scoring & High & Medium \\
+          Geo Analysis & High & High \\
+          Competitor & High & Medium \\
+          Keyword Rank & Medium & Medium \\
+          AI Recommendations & High & High \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{4pt}
+      \begin{exampleblock}{Scale}
+        \small
+        $|\mathcal{P}|=4$ providers;
+        $|\mathcal{G}|>50$ regions;
+        $|\mathcal{K}|$ configurable per client.
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{GEO Dashboard --- Screenshots}
+  \begin{columns}[c]
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.55\textheight, keepaspectratio]%
+        {GEO_competitor_analysis.png}\\[3pt]
+      {\footnotesize\textit{Competitor Analysis View}}
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.55\textheight, keepaspectratio]%
+        {GEO_recommendation.png}\\[3pt]
+      {\footnotesize\textit{AI Recommendation Panel}}
+  \end{columns}
+\end{frame}
+
+%=============================================================================
+\section{Project 2: SEO Analytical Dashboard}
+%=============================================================================
+
+\begin{frame}{SEO Dashboard --- Data Sources \& Infrastructure}
+  \begin{columns}[T]
+    \column{0.38\textwidth}
+      \begin{block}{Six API Integrations}
+        \renewcommand{\arraystretch}{1.3}
+        \footnotesize
+        \begin{tabular}{l l}
+          \toprule
+          \textbf{Provider} & \textbf{Data} \\
+          \midrule
+          Ahrefs & DR, backlinks, keywords \\
+          Serper & SERP positions \\
+          PageSpeed & Core Web Vitals \\
+          DataForSEO & Volume, difficulty \\
+          Isometric & Engagement scores \\
+          RudderStack & CDP events \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \column{0.59\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        box/.style={rounded corners=3pt, minimum height=0.58cm,
+          font=\scriptsize\bfseries, align=center,
+          text=white, draw=none},
+        arr/.style={-{Stealth[length=4pt]}, thick, gray!60},
+        scale=0.80, transform shape
+      ]
+        \node[box,fill=highlight,minimum width=1.4cm](s1)at(0,0){Ahrefs};
+        \node[box,fill=highlight,minimum width=1.4cm](s2)at(1.7,0){Serper};
+        \node[box,fill=highlight,minimum width=1.4cm](s3)at(3.4,0){PageSpd};
+        \node[box,fill=highlight,minimum width=1.4cm](s4)at(5.1,0){D4SEO};
+        \node[box,fill=highlight,minimum width=1.4cm](s5)at(6.8,0){Isomet.};
+        \node[box,fill=highlight,minimum width=1.4cm](s6)at(8.5,0){Rudder};
+        \node[box,fill=primary,minimum width=9.9cm,minimum height=0.72cm]
+          (kaf)at(4.25,-1.6){Apache Kafka --- Event Streaming Platform};
+        \foreach \s in {s1,s2,s3,s4,s5,s6}{\draw[arr](\s)--(\s|-kaf.north);}
+        \node[box,fill=accent,minimum width=9.9cm,minimum height=0.72cm]
+          (api)at(4.25,-3.1){FastAPI --- RESTful Gateway \& Business Logic};
+        \draw[arr](kaf)--(api);
+        \node[box,fill=accent!60,minimum width=4.5cm,minimum height=0.72cm]
+          (clk)at(1.7,-4.6){ClickHouse (OLAP)};
+        \node[box,fill=accent!60,minimum width=4.5cm,minimum height=0.72cm]
+          (sup)at(6.8,-4.6){Supabase (PostgreSQL)};
+        \draw[arr](api.south-|clk)--(clk);
+        \draw[arr](api.south-|sup)--(sup);
+        \node[box,fill=primary!70,minimum width=9.9cm,minimum height=0.72cm]
+          (ui)at(4.25,-6.1){Interactive Analytics Dashboard};
+        \draw[arr](clk)--(clk|-ui.north);
+        \draw[arr](sup)--(sup|-ui.north);
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Data Normalisation \& Composite SEO Score}
+  \begin{block}{Heterogeneous-to-Unified Schema Mapping}
+    Each source $s\in\mathcal{S}$ delivers data $\mathcal{D}_s$
+    in a different schema. Define surjective normalisation maps:
+    \[
+      \phi_s : \mathcal{D}_s \;\longrightarrow\; \mathcal{D}_u,
+      \qquad \forall\,s\in\mathcal{S}
+    \]
+    Min-max normalisation for metric $m$ across domain set
+    $\mathcal{W}$:
+    \[
+      \hat{v}_m(d) =
+      \frac{v_m(d)
+            - \displaystyle\min_{d'\in\mathcal{W}} v_m(d')}
+           {\displaystyle\max_{d'\in\mathcal{W}} v_m(d')
+            - \displaystyle\min_{d'\in\mathcal{W}} v_m(d')}
+      \;\in\; [0,1]
+    \]
+  \end{block}
+  \begin{alertblock}{SEO Composite Score}
+    \[
+      \operatorname{SEO}(d)
+      = \mathbf{w}^{\!\top}\hat{\mathbf{v}}(d)
+      = \sum_{m=1}^{M} w_m\,\hat{v}_m(d),
+      \qquad
+      \|\mathbf{w}\|_1 = 1, \quad w_m \geq 0
+    \]
+    Metric vector $\hat{\mathbf{v}}(d)$ spans $M$ dimensions:
+    Domain Rating, organic traffic, keyword volume,
+    PageSpeed score, Core Web Vitals, backlink count,
+    SERP positions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{ClickHouse Schema \& Materialised View Optimisation}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \begin{block}{Traffic Analytics Table}
+        \begin{lstlisting}[language=SQL]
+CREATE TABLE traffic_analytics (
+  date         Date,
+  domain       String,
+  source       Enum8(
+    'organic'=1,'referral'=2,
+    'direct'=3, 'social'=4),
+  sessions     UInt32,
+  pageviews    UInt32,
+  bounce_rate  Float32,
+  avg_duration Float32
+) ENGINE = MergeTree()
+PARTITION BY toYYYYMM(date)
+ORDER BY (domain, date, source);
+        \end{lstlisting}
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{block}{Daily KPI Materialised View}
+        \begin{lstlisting}[language=SQL]
+CREATE MATERIALIZED VIEW
+  daily_kpi_mv
+ENGINE = SummingMergeTree()
+ORDER BY (domain, date) AS
+SELECT
+  date, domain,
+  sum(sessions)    AS total_ses,
+  sum(pageviews)   AS total_pv,
+  avg(bounce_rate) AS avg_bounce
+FROM traffic_analytics
+GROUP BY date, domain;
+        \end{lstlisting}
+      \end{block}
+      \vspace{4pt}
+      \begin{exampleblock}{Query Performance}
+        \small
+        Columnar partitioning by
+        \texttt{toYYYYMM(date)} reduces I/O
+        by ${\sim}90\%$ for date-range scans.
+        Materialised views deliver
+        \textbf{sub-second} load times.
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{SEO Dashboard --- Screenshots}
+  \begin{columns}[c]
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.52\textheight, keepaspectratio]%
+        {SEO_dashboard.png}\\[2pt]
+      {\footnotesize\textit{Main Dashboard --- Traffic \& Rankings}}
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.52\textheight, keepaspectratio]%
+        {SEO_page_dashboard_leads.png}\\[2pt]
+      {\footnotesize\textit{Lead Generation Metrics Panel}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{SEO Dashboard --- Additional Views}
+  \begin{columns}[c]
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.50\textheight, keepaspectratio]%
+        {SEO_page_dashboard_postion_click.png}\\[2pt]
+      {\footnotesize\textit{Position \& Click Analytics}}
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.50\textheight, keepaspectratio]%
+        {SEO_page_dashboard_traffic_sources.png}\\[2pt]
+      {\footnotesize\textit{Traffic Source Distribution}}
+  \end{columns}
+\end{frame}
+
+%=============================================================================
+\section{Project 3: Automation Pipelines}
+%=============================================================================
+
+\begin{frame}{LinkedIn ICP Evaluation Pipeline}
+  \begin{columns}[T]
+    \column{0.44\textwidth}
+      \begin{block}{Pipeline Stages}
+        \begin{enumerate}\setlength\itemsep{5pt}
+          \item \textbf{Post Monitoring}\\
+                Input: LinkedIn post URL
+          \item \textbf{Profile Scraping}\\
+                Playwright headless browser
+          \item \textbf{Data Enrichment}\\
+                Company size, industry, revenue
+          \item \textbf{ICP Evaluation}\\
+                OpenAI LLM multi-dimensional scoring
+          \item \textbf{Classification \& Export}\\
+                Tier assignment --- CSV / CRM push
+        \end{enumerate}
+      \end{block}
+    \column{0.53\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,
+        height=0.62\textheight, keepaspectratio]%
+        {LinkedIN_scraper_diagram.jpg}\\[2pt]
+      {\footnotesize\textit{LinkedIn ICP Pipeline Diagram}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{ICP Multi-Dimensional Scoring Model}
+  \begin{block}{ICP Score --- Definition}
+    Let $\mathcal{D}=\{d_1,\ldots,d_D\}$ be the evaluation dimensions.
+    The ICP score for contact $c$:
+    \[
+      \operatorname{ICP}(c) = \sum_{d=1}^{D} w_d\,s_d(c),
+      \qquad
+      \sum_{d=1}^D w_d = 1, \quad
+      w_d \geq 0, \quad
+      s_d(c) \in [0,1]
+    \]
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{c l l l}
+      \toprule
+      $d$ & \textbf{Dimension} & \textbf{Signal Source} &
+      \textbf{Criterion Example}\\
+      \midrule
+      $d_1$ & Role fit & LinkedIn title & C-suite / VP / Director \\
+      $d_2$ & Company size & Enrichment API & 50--500 employees \\
+      $d_3$ & Industry match & LinkedIn / Clearbit & SaaS, FinTech \\
+      $d_4$ & Tech stack & BuiltWith & Python, cloud-native \\
+      $d_5$ & Buying intent & LLM analysis & Hiring, funding signals \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{alertblock}{Lead Tier Classification (Decision Rule)}
+    \[
+      \operatorname{Tier}(c) =
+      \begin{cases}
+        \textbf{Hot}  & \operatorname{ICP}(c) \geq \theta_H = 0.75\\
+        \textbf{Warm} & \theta_W \leq \operatorname{ICP}(c) < \theta_H,
+                        \quad \theta_W = 0.45\\
+        \textbf{Cold} & \operatorname{ICP}(c) < \theta_W
+      \end{cases}
+    \]
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pipeline Performance \& E-Commerce Scraper}
+  \begin{columns}[T]
+    \column{0.44\textwidth}
+      \begin{block}{LinkedIn Pipeline Results}
+        \renewcommand{\arraystretch}{1.35}
+        \begin{tabular}{l l}
+          \toprule
+          \textbf{Metric} & \textbf{Value}\\
+          \midrule
+          Profiles / run & ${\sim}200$ \\
+          Avg.\ enrichment time & 1.2\,s / profile \\
+          ICP scoring accuracy & $87\%+$ \\
+          Output formats & CSV, CRM push \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{4pt}
+      \begin{exampleblock}{Anti-Bot Strategy}
+        \small
+        Human-like delay:
+        $\delta\sim\mathcal{U}(1.5,\,4.0)\,\text{s}$\\
+        Session rotation + browser fingerprint
+        randomisation via Playwright contexts.
+      \end{exampleblock}
+    \column{0.53\textwidth}
+      \begin{block}{E-Commerce Scraper --- Pipeline}
+        \begin{enumerate}\setlength\itemsep{4pt}
+          \item \textbf{Page Crawling}\\
+                Recursive URL discovery from sitemap
+          \item \textbf{Attribute Extraction}\\
+                Name, price, specs, images, availability
+          \item \textbf{Auto-Categorisation}\\
+                Keyword matching + LLM taxonomy
+          \item \textbf{Deduplication}\\
+                Hash-based exact \& fuzzy matching:
+                \[h(p_i)=h(p_j)\;\Rightarrow\;\text{merge}\]
+          \item \textbf{Storage \& Reporting}\\
+                Structured DB insert + category reports
+        \end{enumerate}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+%=============================================================================
+\section{Project 4: Agentic SEO Audit}
+%=============================================================================
+
+\begin{frame}{Multi-Agent Pipeline Architecture}
+  \centering
+  \begin{tikzpicture}[
+    ag/.style={rounded corners=3pt, minimum width=1.55cm,
+      minimum height=0.9cm, font=\footnotesize\bfseries,
+      align=center, text=white, draw=none},
+    arr/.style={-{Stealth[length=4pt]}, thick, gray!50},
+    darr/.style={-{Stealth[length=4pt]}, thick, highlight, dashed},
+    scale=0.87, transform shape
+  ]
+    \node[ag,fill=primary]   (inp) at (0,0)      {Input\\URL};
+    \node[ag,fill=highlight] (a1)  at (2.4, 1.2) {Page\\Scraper};
+    \node[ag,fill=accent]    (a2)  at (2.4,-1.2) {Sitemap\\Extractor};
+    \node[ag,fill=accent!70] (a3)  at (4.8, 1.2) {On-Page\\Analyser};
+    \node[ag,fill=primary!70](a4)  at (4.8,-1.2) {ICP\\Identifier};
+    \node[ag,fill=highlight!80](a5)at (7.2, 1.2) {Competitor\\Finder};
+    \node[ag,fill=tealgreen!80!black](a6)at(7.2,-1.2){Keyword\\Gap};
+    \node[ag,fill=accent]    (a7)  at (9.6,  0)  {Bench-\\marker};
+    \node[ag,fill=primary]   (a8)  at (12.0, 0)  {Prioritiser};
+    \node[ag,fill=tealgreen!75!black,minimum width=2.0cm]
+                             (out) at (14.5, 0)  {Audit\\Report};
+    \draw[arr](inp)--(a1); \draw[arr](inp)--(a2);
+    \draw[arr](a1)--(a3);  \draw[arr](a2)--(a4);
+    \draw[arr](a3)--(a5);  \draw[arr](a4)--(a6);
+    \draw[arr](a5)--(a7);  \draw[arr](a6)--(a7);
+    \draw[arr](a7)--(a8);  \draw[arr](a8)--(out);
+    \draw[darr](a1) to[bend right=22] (a4);
+    \draw[darr](a3) to[bend right=22] (a6);
+    \node[font=\tiny,text=codegray,below=0.05cm of a1]{Playwright};
+    \node[font=\tiny,text=codegray,below=0.05cm of a2]{HTTP};
+    \node[font=\tiny,text=codegray,below=0.05cm of a3]{PageSpeed};
+    \node[font=\tiny,text=codegray,below=0.05cm of a4]{OpenAI};
+    \node[font=\tiny,text=codegray,below=0.05cm of a5]{Serper};
+    \node[font=\tiny,text=codegray,below=0.05cm of a6]{Ahrefs};
+    \node[font=\tiny,text=codegray,below=0.05cm of a7]{All APIs};
+    \node[font=\tiny,text=codegray,below=0.05cm of a8]{OpenAI};
+    \node[font=\scriptsize,text=highlight!80!black]
+      at (7.2,-2.5){- - - dashed: cross-agent context flows};
+  \end{tikzpicture}
+  \vspace{4pt}
+  \centering\footnotesize
+  \begin{tabular}{cccccccc}
+    $a_1$: Scraper & $a_2$: Sitemap &
+    $a_3$: On-Page & $a_4$: ICP &
+    $a_5$: Competitor & $a_6$: Keyword Gap &
+    $a_7$: Benchmarker & $a_8$: Prioritiser
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{DAG Execution Model \& Agent Catalogue}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \begin{block}{Formal Execution Model}
+        Execution order follows topological sort $\sigma$ of $G$.
+        Context evolves as:
+        \[
+          \mathcal{C}^{(t)} = \mathcal{C}^{(t-1)}
+          \cup \operatorname{Out}(a_{\sigma(t)},\,\mathcal{C}^{(t-1)})
+        \]
+        \textbf{Earliest Start Time:}
+        \[
+          \mathrm{EST}(a_j) =
+          \max_{(a_i,a_j)\in E}
+          \bigl[\mathrm{EST}(a_i)+\tau(a_i)\bigr]
+        \]
+        where $\tau(a)$ = execution time of agent $a$.\\[6pt]
+        \textbf{Output formats:}
+        PDF $\;\|\;$ HTML Dashboard $\;\|\;$ JSON API
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{block}{Agent Catalogue}
+        \renewcommand{\arraystretch}{1.22}
+        \footnotesize
+        \begin{tabular}{c l l l}
+          \toprule
+          \textbf{\#} & \textbf{Agent} & \textbf{Tool} &
+          \textbf{Output}\\
+          \midrule
+          $a_1$ & Page Scraper & Playwright & HTML data \\
+          $a_2$ & Sitemap Ext. & HTTP & Site map \\
+          $a_3$ & On-Page & PageSpeed & Score card \\
+          $a_4$ & ICP Ident. & OpenAI & Persona \\
+          $a_5$ & Comp. Finder & Serper & Comp.\ list \\
+          $a_6$ & Keyword Gap & Ahrefs & Gap report \\
+          $a_7$ & Benchmarker & All APIs & Benchmark \\
+          $a_8$ & Prioritiser & OpenAI & Action plan \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Keyword Gap Analysis --- Set-Theoretic Model}
+  \begin{block}{Keyword Gap Set}
+    Let $K_T$ = organic keywords of target domain $T$;
+    $K_{C_i}$ = keywords of competitor $C_i$, $i=1,\ldots,n$.
+    \[
+      \Delta = \left(\bigcup_{i=1}^{n} K_{C_i}\right) \setminus K_T
+      \qquad\text{(Keyword Gap Set)}
+    \]
+  \end{block}
+  \begin{block}{Opportunity Scoring Function}
+    For each gap keyword $k \in \Delta$:
+    \[
+      \operatorname{Opp}(k) =
+      \underbrace{\frac{\operatorname{SV}(k)}{1 +
+        \operatorname{KD}(k)}}_{\text{volume/difficulty ratio}}
+      \;\times\;
+      \underbrace{\frac{\bigl|\{i : k \in K_{C_i}\}\bigr|}{n}}%
+        _{\text{competitor coverage}}
+      \;\times\;
+      \underbrace{\bigl(1 - \operatorname{CR}(k,T)\bigr)}%
+        _{\text{content gap factor}}
+    \]
+    $\operatorname{SV}(k)$ = monthly search volume,\;
+    $\operatorname{KD}(k)\!\in\![0,100]$ = keyword difficulty,\;
+    $\operatorname{CR}(k,T)\!\in\![0,1]$ = existing content relevance.
+  \end{block}
+  \begin{alertblock}{Prioritisation}
+    Keywords ranked by $\operatorname{Opp}(k)\!\downarrow$;
+    top-$K$ form the \textbf{actionable keyword roadmap}
+    in the final audit report.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Competitive Benchmarking --- Z-Score Percentile Model}
+  \begin{block}{Competitor-Relative Normalisation}
+    For metric $m$ and competitor set
+    $\mathcal{C}=\{C_1,\ldots,C_n\}$:
+    \[
+      z_m(d) =
+      \frac{v_m(d) - \mu_m^{(\mathcal{C})}}
+           {\sigma_m^{(\mathcal{C})}},
+      \qquad
+      \mu_m^{(\mathcal{C})} =
+        \frac{1}{n}\sum_{i=1}^n v_m(C_i),\quad
+      \sigma_m^{(\mathcal{C})} =
+        \sqrt{\frac{1}{n}\sum_{i=1}^n
+          \bigl(v_m(C_i)-\mu_m^{(\mathcal{C})}\bigr)^2}
+    \]
+  \end{block}
+  \begin{block}{Benchmark Score via Percentile Rank}
+    \[
+      \operatorname{BS}(d) =
+      \frac{1}{M}\sum_{m=1}^{M} w_m\,\Phi\!\bigl(z_m(d)\bigr),
+      \qquad \operatorname{BS}(d) \in (0,1)
+    \]
+    $\Phi$ = standard normal CDF mapping $z$-scores to percentile
+    ranks. $\operatorname{BS}(d) > 0.5$ signals above-average
+    competitive position.
+  \end{block}
+  \begin{exampleblock}{Prioritiser (Agent $a_8$) --- Ranking Formula}
+    \small
+    Each SEO improvement opportunity $f$ is scored:
+    \[
+      \operatorname{Priority}(f) =
+      \frac{\operatorname{Impact}(f)}{e_f},
+      \qquad
+      e_f \in \{1\,(\text{easy}),\;2\,(\text{medium}),\;
+        3\,(\text{hard})\}
+    \]
+  \end{exampleblock}
+\end{frame}
+
+%=============================================================================
+\section{Results \& Conclusion}
+%=============================================================================
+
+\begin{frame}{Consolidated Technology Stack}
+  \centering
+  \renewcommand{\arraystretch}{1.30}
+  \begin{tabularx}{0.97\textwidth}{l l X c}
+    \toprule
+    \textbf{Technology} & \textbf{Category} &
+    \textbf{Purpose} & \textbf{Projects}\\
+    \midrule
+    Python 3.11    & Language    & Core backend for all systems          & All\\
+    FastAPI        & Framework   & Async REST API gateway                & P1, P2\\
+    Apache Kafka   & Message Bus & Event streaming ETL pipeline          & P2\\
+    ClickHouse     & OLAP DB     & Sub-second analytical queries         & P2\\
+    Supabase       & Relational  & Auth, config, real-time API           & P2\\
+    Playwright     & Automation  & Headless browser scraping             & P3, P4\\
+    OpenAI API     & LLM         & ICP scoring, content analysis, recs.  & P1, P3, P4\\
+    Ahrefs API     & SEO Intel   & Backlinks, keyword data               & P2, P4\\
+    Serper API     & SERP Data   & Live Google search results            & P2, P4\\
+    Google PageSpeed & Perf.     & Core Web Vitals (LCP, FID, CLS)      & P2, P4\\
+    DataForSEO     & SEO Data    & Search volume, keyword difficulty     & P2\\
+    RudderStack    & CDP         & User events, conversion funnels       & P2\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Challenges \& Engineering Solutions}
+  \centering
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabularx}{0.97\textwidth}{l X X}
+    \toprule
+    \textbf{Challenge} & \textbf{Description} &
+    \textbf{Solution}\\
+    \midrule
+    API Rate Limits &
+      LLM provider APIs enforced strict quotas,
+      causing GEO data gaps &
+      Exponential backoff + per-provider
+      request queuing\\
+    Anti-Scraping &
+      LinkedIn blocked automated profile
+      extraction at scale &
+      Playwright + $\delta\!\sim\!\mathcal{U}(1.5,4)\,\text{s}$
+      delays, session \& fingerprint rotation\\
+    Schema Divergence &
+      Six SEO providers returned data in
+      incompatible formats &
+      Unified normalisation via
+      $\phi_s:\mathcal{D}_s\!\to\!\mathcal{D}_u$
+      \& Kafka ETL\\
+    Agent Coordination &
+      Managing DAG dependencies across
+      8 autonomous agents &
+      Topological-sort orchestrator with
+      shared context $\mathcal{C}^{(t)}$\\
+    Query Performance &
+      Real-time OLAP dashboard on
+      high-volume data &
+      ClickHouse materialised views +
+      columnar partitioning\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Key Results \& Research Contributions}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{Quantitative Outcomes}
+        \begin{itemize}\setlength\itemsep{5pt}
+          \item \textbf{P1 GEO:} AVS across 4 LLM providers,
+                50+ regions, real-time scoring
+          \item \textbf{P2 SEO:} 6 API integrations,
+                sub-second OLAP queries
+          \item \textbf{P3 ICP:} 200 profiles/run,
+                1.2 s/profile,
+                \textbf{87\%+} accuracy vs.\ manual review
+          \item \textbf{P4 Agentic:} 8-agent DAG,
+                PDF/HTML/JSON output, fully autonomous
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Research Contributions}
+        \begin{enumerate}\setlength\itemsep{3pt}
+          \item AVS: multi-provider, multi-geo
+                LLM visibility formulation
+          \item Event-driven multi-API
+                normalisation ($\phi_s:\mathcal{D}_s\to\mathcal{D}_u$)
+          \item LLM-powered multi-dimensional
+                ICP classifier with threshold tiers
+          \item DAG agentic orchestration with
+                shared context propagation
+          \item Set-theoretic keyword gap +
+                opportunity scoring
+          \item Z-score percentile benchmarking
+                across competitor sets
+        \end{enumerate}
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+%% REFERENCES
+\begin{frame}[allowframebreaks]{References}
+  \footnotesize
+  \begin{enumerate}\setlength\itemsep{4pt}
+    \item Apache Kafka Documentation.
+          \texttt{kafka.apache.org/documentation}
+    \item ClickHouse Documentation.
+          \texttt{clickhouse.com/docs}
+    \item FastAPI Documentation.
+          \texttt{fastapi.tiangolo.com}
+    \item Supabase Documentation.
+          \texttt{supabase.com/docs}
+    \item Playwright Python Docs.
+          \texttt{playwright.dev/python/docs/intro}
+    \item OpenAI API Reference.
+          \texttt{platform.openai.com/docs/api-reference}
+    \item Ahrefs API Docs.
+          \texttt{ahrefs.com/api}
+    \item Google PageSpeed Insights API.
+          \texttt{developers.google.com/speed/docs/insights/v5}
+    \item DataForSEO API.
+          \texttt{docs.dataforseo.com}
+    \item Aggarwal P. et al.\ ``GEO: Generative Engine Optimization.''
+          \textit{arXiv:2311.09735}, 2023.
+    \item Xi Z. et al.\ ``The Rise and Potential of Large Language
+          Model Based Agents: A Survey.''
+          \textit{arXiv:2309.07864}, 2023.
+    \item Moz. ``The Beginner's Guide to SEO.''
+          \texttt{moz.com/beginners-guide-to-seo}
+  \end{enumerate}
+\end{frame}
+
+%% THANK YOU
+\begin{frame}[plain]
+  \begin{center}
+    \vspace{1.2cm}
+    {\LARGE\bfseries\color{primary} Thank You}\\[14pt]
+    {\Large Questions \& Discussion}\\[24pt]
+    {\color{accent}\rule{7cm}{1.5pt}}\\[14pt]
+    {\large\bfseries Indu Shekhar Jha}\\[4pt]
+    {\normalsize Roll No: 122CS0076 \quad B.Tech CSE}\\[2pt]
+    {\normalsize IIITDM Kurnool}\\[8pt]
+    {\normalsize\color{highlight}
+      3Embed Pvt.\ Ltd.\ (Appscrip)}\\[2pt]
+    {\small\color{accent}
+      Mentor: Rahul Sharma, CEO \quad|
+      \quad Guide: Dr.\ N. Srinivas Nayak}
+  \end{center}
+\end{frame}
+
+\end{document}

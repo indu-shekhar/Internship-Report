@@ -1,0 +1,81 @@
+\contentsline {chapter}{\numberline {1}Introduction}{10}{chapter.1}%
+\contentsline {section}{\numberline {1.1}About the Organisation}{10}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Internship Objectives}{10}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Scope of Work}{11}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Report Organisation}{11}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Literature Review \& Background Technologies}{12}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Generative Engine Optimisation (GEO)}{12}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Search Engine Optimisation (SEO) Analytics}{12}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Event-Driven Architecture}{13}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Agentic AI Systems}{13}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Key Technologies}{13}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Marketing GEO Dashboard}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Problem Statement}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Objectives}{15}{section.3.2}%
+\contentsline {section}{\numberline {3.3}System Architecture}{15}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Key Features}{16}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}AI Visibility Scoring}{16}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Geographical Analysis}{16}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Competitor Analysis}{17}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Keyword Ranking}{17}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Personalised Recommendations}{17}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Feature Summary}{17}{section.3.5}%
+\contentsline {chapter}{\numberline {4}SEO Analytical Dashboard}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Problem Statement}{18}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Objectives}{18}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Data Sources \& Integrations}{18}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Infrastructure Architecture}{19}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Dashboard Modules}{20}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Traffic Analytics}{20}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Lead Generation Metrics}{20}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Page Speed Insights}{20}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Google Ranking Tracker}{20}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Competitor Intelligence}{20}{subsection.4.5.5}%
+\contentsline {section}{\numberline {4.6}SEO Dashboard Screenshots}{20}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Infrastructure Details}{23}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Apache Kafka}{23}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}ClickHouse}{24}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Supabase}{24}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}FastAPI}{24}{subsection.4.7.4}%
+\contentsline {chapter}{\numberline {5}Organisational Automation Pipelines}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Overview}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}LinkedIn Profile Scraping \& ICP Evaluation Pipeline}{25}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Objective}{25}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Pipeline Architecture}{25}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Pipeline Stages}{25}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Technology Stack}{26}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Performance Metrics}{26}{subsection.5.2.5}%
+\contentsline {section}{\numberline {5.3}E-Commerce Product Data Scraper}{26}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Objective}{26}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Pipeline Stages}{27}{subsection.5.3.2}%
+\contentsline {chapter}{\numberline {6}Agentic SEO Audit Report Workflow}{28}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Problem Statement}{28}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Solution Overview}{28}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Agent Architecture}{28}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Agent Descriptions}{28}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Inter-Agent Communication}{29}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Output Formats}{30}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Tools \& APIs Used}{30}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Technology Stack Overview}{31}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Comprehensive Stack}{31}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Project-Technology Mapping}{31}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Architecture Patterns}{32}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Challenges, Learnings \& Conclusion}{33}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Challenges Encountered}{33}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Key Learnings}{33}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Technical Learnings}{34}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Professional Learnings}{34}{subsection.8.2.2}%
+\contentsline {section}{\numberline {8.3}Future Scope}{35}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Conclusion}{35}{section.8.4}%
+\contentsline {chapter}{References}{36}{chapter*.20}%
+\contentsline {chapter}{\numberline {A}Project Timeline}{37}{appendix.A}%
+\contentsline {chapter}{\numberline {B}API Integration Details}{38}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Ahrefs API}{38}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Serper API}{38}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Google PageSpeed Insights API}{39}{section.B.3}%
+\contentsline {section}{\numberline {B.4}DataForSEO API}{39}{section.B.4}%
+\contentsline {section}{\numberline {B.5}RudderStack Integration}{39}{section.B.5}%
+\contentsline {chapter}{\numberline {C}Database Schema Design}{41}{appendix.C}%
+\contentsline {section}{\numberline {C.1}ClickHouse Tables}{41}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Supabase Tables}{42}{section.C.2}%
+\contentsline {chapter}{\numberline {D}Glossary}{44}{appendix.D}%

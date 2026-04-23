@@ -1,0 +1,7 @@
+\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
+\beamer@sectionintoc {2}{Mathematical Foundations}{6}{0}{2}
+\beamer@sectionintoc {3}{Project 1: GEO Dashboard}{9}{0}{3}
+\beamer@sectionintoc {4}{Project 2: SEO Analytical Dashboard}{14}{0}{4}
+\beamer@sectionintoc {5}{Project 3: Automation Pipelines}{20}{0}{5}
+\beamer@sectionintoc {6}{Project 4: Agentic SEO Audit}{24}{0}{6}
+\beamer@sectionintoc {7}{Results \& Conclusion}{29}{0}{7}
